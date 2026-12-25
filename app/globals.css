@@ -23,6 +23,7 @@
   --kk-font-heading: var(--font-montserrat);
   --kk-font-body: var(--font-inter);
 
+
   /* LAYOUT */
   --kk-container-width: 1280px;
   --kk-page-padding: 24px;
@@ -55,6 +56,8 @@
   --font-logo: var(--kk-font-logo);
   --font-heading: var(--kk-font-heading);
   --font-body: var(--kk-font-body);
+ --font-signord: var(--font-signord-local);
+  
 }
 
 /* ==========================================
@@ -323,3 +326,4 @@ select {
     opacity: 1 !important;
   }
 }
+

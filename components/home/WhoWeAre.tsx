@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -40,7 +39,6 @@ export default function WhoWeAre() {
       className="relative overflow-hidden bg-white py-16 sm:py-24 lg:py-32"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16 xl:px-20">
-
         {/* MOBILE SECTION LABEL */}
         <div
           className={`mb-5 transition-all duration-700 ease-out lg:hidden motion-reduce:transition-none ${
@@ -55,7 +53,6 @@ export default function WhoWeAre() {
         </div>
 
         <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-[1fr_1fr] lg:gap-14 xl:gap-16">
-
           {/* LEFT SIDE: IMAGE */}
           <div
             className={`relative mx-auto w-full max-w-[560px] transition-all duration-700 ease-out motion-reduce:transition-none ${
@@ -89,8 +86,9 @@ export default function WhoWeAre() {
                   <span className="h-10 w-[3px] shrink-0 bg-[#FF7A00]" />
 
                   <div>
-                    <p className="font-logo text-xl font-extrabold tracking-[-0.04em] text-white sm:text-[25px]">
-                      Keo <span className="text-[#FF7A00]">Kartz</span>
+                    <p className="font-signord text-[18px] leading-none tracking-normal sm:text-[22px]">
+                      <span className="text-white">Keo</span>{" "}
+                      <span className="text-[#FF7A00]">Kartz</span>
                     </p>
 
                     <p className="mt-1 font-body text-[9px] font-medium uppercase tracking-[0.15em] text-white/75 sm:text-[10px] sm:tracking-[0.2em]">
@@ -111,15 +109,14 @@ export default function WhoWeAre() {
             }`}
           >
             {/* DESKTOP SECTION LABEL */}
-            <span className="mb-6 hidden font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF7A00] lg:block">
+            <span className="mb-4 hidden font-body text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FF7A00] lg:block">
               Who We Are
             </span>
 
             {/* Heading */}
-            <h2 className="max-w-[560px] font-heading text-[clamp(2.2rem,3.8vw,3.75rem)] font-bold leading-[1.14] tracking-[-0.04em] text-[#0B2545]">
+            <h2 className="max-w-[560px] font-heading text-3xl font-bold leading-tight tracking-[-0.04em] text-[#0B2545] sm:text-4xl lg:text-[46px]">
               Your Partner in
-              <br className="hidden xl:block" />
-              {" "}
+              <br className="hidden xl:block" />{" "}
               <span className="text-[#FF7A00]">
                 Industrial Machinery.
               </span>
@@ -146,19 +143,18 @@ export default function WhoWeAre() {
             <div className="mt-7 sm:mt-9">
               <Link
                 href="/about"
-                className="group inline-flex min-h-10 w-fit items-center gap-3 font-body text-[13px] font-semibold text-[#0B2545] transition-colors duration-300 hover:text-[#FF7A00] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7A00] sm:text-[14px]"
+                className="group inline-flex min-h-10 w-fit items-center gap-3 font-body text-[13px] font-semibold text-[#0B2545] transition-colors duration-300 hover:text-[#FF7A00] active:text-[#FF7A00] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7A00] sm:text-[14px]"
               >
                 Get to Know Keo Kartz
 
                 <ArrowRight
                   size={18}
                   strokeWidth={1.8}
-                  className="transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none"
+                  className="transition-transform duration-300 group-hover:translate-x-1 group-active:translate-x-1 motion-reduce:transition-none"
                 />
               </Link>
             </div>
           </div>
-
         </div>
       </div>
     </section>

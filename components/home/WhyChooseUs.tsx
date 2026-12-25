@@ -15,7 +15,7 @@ const statistics = [
   {
     value: 100,
     suffix: "+",
-    label: "Machines Sold",
+    label: "Machines Sold ",
     display: "100+",
   },
   {
@@ -174,11 +174,12 @@ export default function WhyChooseUs() {
   }, [statsStarted]);
 
   return (
-    <section
-      ref={sectionRef}
-      aria-labelledby="why-choose-heading"
-      className="relative overflow-hidden bg-[#F8FAFC] py-16 sm:py-20 lg:py-28"
-    >
+  <section
+  id="why-choose-us"
+  ref={sectionRef}
+  aria-labelledby="why-choose-heading"
+  className="relative overflow-hidden bg-[#F8FAFC] py-16 sm:py-20 lg:py-28"
+>
       <div className="container-custom">
 
         {/* INTRODUCTION */}
@@ -269,9 +270,18 @@ export default function WhyChooseUs() {
                   </div>
 
                   {/* STATISTIC LABEL */}
-                  <p className="mt-3 font-body text-[9px] font-semibold uppercase tracking-[0.1em] text-[#0B2545]/65 sm:mt-4 sm:text-[11px] sm:tracking-[0.17em]">
-                    {stat.label}
-                  </p>
+                <p className="mt-3 font-body text-[9px] font-semibold uppercase tracking-[0.1em] text-[#0B2545]/65 sm:mt-4 sm:text-[11px] sm:tracking-[0.17em]">
+  {stat.label.trim()}
+  {index === 0 && (
+    <span
+      className="ml-0.5 align-super text-[11px] font-bold text-[#FF7A00]"
+      aria-label="Terms and conditions apply"
+      title="Terms and conditions apply"
+    >
+      *
+    </span>
+  )}
+</p>
                 </div>
               );
             })}
@@ -302,7 +312,7 @@ export default function WhyChooseUs() {
               return (
                 <article
                   key={benefit.number}
-                  className={`group relative min-h-[210px] overflow-hidden border border-[#E5E7EB] bg-white p-5 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[#FF7A00]/50 hover:shadow-[0_12px_30px_rgba(11,37,69,0.07)] motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[230px] sm:p-7 ${
+                  className={`group relative min-h-[210px] overflow-hidden border border-[#E5E7EB] bg-white p-5 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-[#FF7A00]/50 hover:shadow-[0_12px_30px_rgba(11,37,69,0.07)] active:-translate-y-1 active:border-[#FF7A00]/50 active:shadow-[0_12px_30px_rgba(11,37,69,0.07)] motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[230px] sm:p-7 ${
                     isVisible
                       ? "translate-y-0 opacity-100"
                       : "translate-y-6 opacity-0"
@@ -314,14 +324,14 @@ export default function WhyChooseUs() {
                   {/* BACKGROUND NUMBER */}
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute right-5 top-3 font-heading text-[56px] font-bold leading-none text-[#0B2545]/[0.045] transition-colors duration-300 group-hover:text-[#FF7A00]/[0.10]"
+                    className="pointer-events-none absolute right-5 top-3 font-heading text-[56px] font-bold leading-none text-[#0B2545]/[0.045] transition-colors duration-300 group-hover:text-[#FF7A00]/[0.10] group-active:text-[#FF7A00]/[0.10]"
                   >
                     {benefit.number}
                   </span>
 
                   {/* ICON AND NUMBER */}
                   <div className="relative flex items-center gap-3">
-                    <span className="flex size-10 shrink-0 items-center justify-center border border-[#FF7A00]/25 bg-[#FFF4EA] text-[#FF7A00] transition-colors duration-300 group-hover:bg-[#FF7A00] group-hover:text-white">
+                    <span className="flex size-10 shrink-0 items-center justify-center border border-[#FF7A00]/25 bg-[#FFF4EA] text-[#FF7A00] transition-colors duration-300 group-hover:bg-[#FF7A00] group-hover:text-white group-active:bg-[#FF7A00] group-active:text-white">
                       <Icon size={19} strokeWidth={1.8} />
                     </span>
 
@@ -343,7 +353,7 @@ export default function WhyChooseUs() {
                   {/* HOVER ACCENT */}
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#FF7A00] transition-all duration-300 group-hover:w-full motion-reduce:transition-none"
+                    className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#FF7A00] transition-all duration-300 group-hover:w-full group-active:w-full motion-reduce:transition-none"
                   />
                 </article>
               );

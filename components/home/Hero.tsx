@@ -10,30 +10,29 @@ import {
 const categories = [
   {
     name: "Injection Moulding",
-    href: "/",
-  },
-  {
-    name: "PET Moulding",
-    href: "/",
+    href: "/machinery/injection-moulding",
   },
   {
     name: "Blow Moulding",
-    href: "/",
+    href: "/machinery/blow-moulding",
+  },
+  {
+    name: "PET Moulding",
+    href: "/machinery/pet-moulding",
   },
   {
     name: "Auxiliary Equipment",
-    href: "/",
+    href: "/machinery/auxiliary-equipment",
   },
   {
     name: "Genuine Parts",
-    href: "/",
+    href: "/machinery/genuine-parts",
   },
 ];
 
 export default function Hero() {
   return (
     <section className="relative overflow-hidden bg-[#0B2545] text-white">
-
       {/* Technical Background Blueprint Grid */}
       <div
         className="hero-grid pointer-events-none absolute inset-0"
@@ -42,17 +41,15 @@ export default function Hero() {
 
       {/* Main Hero Content */}
       <div className="relative mx-auto grid min-h-0 max-w-[1440px] items-center gap-10 px-5 py-14 sm:px-10 sm:py-16 lg:min-h-[720px] lg:grid-cols-[0.92fr_1.08fr] lg:gap-7 lg:px-16 lg:pt-16 lg:pb-20">
-
-        {/* Left Column: Headlines & CTAs */}
+        {/* Left Column */}
         <div className="animate-hero-copy relative z-10 max-w-[680px]">
-
           {/* Main Headline */}
-          <h1 className="max-w-[680px] font-heading text-[clamp(2.5rem,6.2vw,5.6rem)] font-bold leading-[1.06] tracking-[0.005em] text-white">
-            Powering industries
+          <h1 className="max-w-[680px] font-heading text-[clamp(2.75rem,9vw,5.6rem)] font-bold leading-[1.08] tracking-[0.02em] text-white sm:text-[clamp(2.5rem,6.2vw,5.6rem)] sm:leading-[1.06] sm:tracking-[0.005em]">
+            Powering Industries
             <br />
             with{" "}
             <span className="text-[#FF7A00]">
-              reliable machinery.
+              Reliable Machinery.
             </span>
           </h1>
 
@@ -63,38 +60,37 @@ export default function Hero() {
 
           {/* Action Buttons */}
           <div className="mt-7 flex w-full flex-col gap-3 min-[420px]:flex-row sm:mt-8 sm:w-auto">
-
-            <Link
-              href="/"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-none bg-[#FF7A00] px-5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#E06B00] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white min-[420px]:w-auto sm:px-6 motion-reduce:transition-none"
+            {/* Explore Machines */}
+            <a
+              href="#featured-equipment"
+              className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-[#FF7A00] px-5 font-body text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#E06B00] active:bg-[#E06B00] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white min-[420px]:w-auto sm:px-6 motion-reduce:transition-none"
             >
-              Explore our machines
+              Explore Our Machines
 
               <ArrowRight
-                className="size-4 shrink-0"
+                className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-active:translate-x-1 motion-reduce:transition-none"
                 aria-hidden="true"
               />
-            </Link>
+            </a>
 
+            {/* Contact Us */}
             <Link
               href="/contact"
-              className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-none border border-white/35 px-5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white min-[420px]:w-auto sm:px-6 motion-reduce:transition-none"
+              className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-white/35 px-5 font-body text-sm font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-[#0B2545] active:bg-white active:text-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white min-[420px]:w-auto sm:px-6 motion-reduce:transition-none"
             >
-              Contact us
+              Contact Us
 
               <ArrowUpRight
-                className="size-4 shrink-0"
+                className="size-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-active:-translate-y-0.5 group-active:translate-x-0.5 motion-reduce:transition-none"
                 aria-hidden="true"
               />
             </Link>
-
           </div>
         </div>
 
-        {/* Right Column: Hero Visual Frame */}
+        {/* Right Column: Hero Visual */}
         <div className="animate-hero-photo relative ml-auto w-full max-w-[730px] lg:mr-[-3.5rem] lg:w-[110%]">
-
-          {/* Top-right Orange Accent Corner */}
+          {/* Orange Accent Corner */}
           <div
             className="absolute -right-3 -top-3 z-10 hidden h-20 w-20 border-r-2 border-t-2 border-[#FF7A00] sm:block"
             aria-hidden="true"
@@ -102,7 +98,6 @@ export default function Hero() {
 
           {/* Main Image */}
           <div className="relative aspect-[1.2] overflow-hidden bg-[#1E2631] sm:aspect-[1.42]">
-
             <Image
               src="/images/keo-hero.jpg"
               alt="Industrial injection moulding machinery in a modern manufacturing facility"
@@ -112,7 +107,7 @@ export default function Hero() {
               className="object-cover"
             />
 
-            {/* Subtle Image Gradient */}
+            {/* Image Gradient */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#0B2545]/30 via-transparent to-transparent" />
 
             {/* Floating Image Badge */}
@@ -121,50 +116,47 @@ export default function Hero() {
                 Your Trusted Partner for Used Industrial Machines.
               </span>
             </div>
-
           </div>
 
           {/* Technical Caption */}
           <p className="mt-3 text-right font-mono text-[9px] uppercase tracking-[0.12em] text-white/45 sm:text-[10px] sm:tracking-[0.16em]">
             Keo Kartz · Machinery solutions
           </p>
-
         </div>
       </div>
 
-      {/* Bottom Category Navigation Bar */}
+      {/* Bottom Category Navigation */}
       <div className="relative border-y border-white/15">
-
         <div className="mx-auto grid max-w-[1440px] grid-cols-2 border-l border-white/15 sm:grid-cols-3 lg:grid-cols-5">
+          {categories.map((item, index) => {
+            const isLastCategory = index === categories.length - 1;
 
-          {categories.map((item, index) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className={`group flex min-h-[72px] items-center justify-between gap-2 border-b border-r border-white/10 px-3 py-4 text-xs font-semibold text-white/80 transition-colors duration-200 hover:bg-white/[0.04] hover:text-[#FF7A00] focus-visible:text-[#FF7A00] sm:min-h-[82px] sm:gap-3 sm:px-4 sm:text-sm lg:px-5 motion-reduce:transition-none ${
-                index === categories.length - 1
-                  ? "col-span-2 sm:col-span-1"
-                  : ""
-              }`}
-            >
-              <span className="leading-5">
-                <span className="mr-1.5 font-mono text-[10px] text-[#FF7A00] sm:mr-2">
-                  0{index + 1}
+            return (
+              <Link
+                key={item.name}
+                href={item.href}
+                className={`group flex min-h-[72px] items-center justify-between gap-2 border-b border-r border-white/10 px-3 py-4 text-xs font-semibold text-white/80 transition-colors duration-200 hover:bg-white/[0.04] hover:text-[#FF7A00] active:bg-white/[0.04] active:text-[#FF7A00] focus-visible:text-[#FF7A00] sm:min-h-[82px] sm:gap-3 sm:px-4 sm:text-sm lg:px-5 motion-reduce:transition-none ${
+                  isLastCategory
+                    ? "col-span-2 justify-center gap-2 text-center sm:col-span-1 sm:justify-between sm:text-left"
+                    : ""
+                }`}
+              >
+                <span className="leading-5">
+                  <span className="mr-1.5 font-mono text-[10px] text-[#FF7A00] sm:mr-2">
+                    0{index + 1}
+                  </span>
+                  {item.name}
                 </span>
 
-                {item.name}
-              </span>
-
-              <ArrowUpRight
-                aria-hidden="true"
-                className="size-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
-              />
-            </Link>
-          ))}
-
+                <ArrowUpRight
+                  aria-hidden="true"
+                  className="size-4 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-active:-translate-y-0.5 group-active:translate-x-0.5 motion-reduce:transition-none"
+                />
+              </Link>
+            );
+          })}
         </div>
       </div>
-
     </section>
   );
 }

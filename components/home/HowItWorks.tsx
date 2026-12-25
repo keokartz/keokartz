@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -71,10 +70,9 @@ export default function HowItWorks() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#F8FAFC] py-16 sm:py-24 lg:py-32"
+      className="relative overflow-hidden bg-white py-16 sm:py-24 lg:py-32"
     >
       <div className="mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16 xl:px-20">
-
         {/* SECTION INTRO */}
         <div
           className={`mb-9 transition-all duration-700 ease-out motion-reduce:transition-none sm:mb-12 lg:mb-16 ${
@@ -90,22 +88,21 @@ export default function HowItWorks() {
 
           {/* Heading */}
           <h2 className="mt-4 max-w-[750px] font-heading text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.15] tracking-[-0.04em] text-[#0B2545] sm:mt-5">
-            A Clearer Way to Find
+            A Simple Way to Find
             <br className="hidden sm:block" />
-            {" "}the <span className="text-[#FF7A00]">Right Machinery.</span>
+            {" "}Your <span className="text-[#FF7A00]">Next Machine.</span>
           </h2>
         </div>
 
         {/* PROCESS STEPS */}
-        <div className="grid grid-cols-1 border-l border-t border-[#E2E8F0] sm:grid-cols-2 lg:grid-cols-4">
-
+        <div className="grid grid-cols-1 border-l border-t border-[#E5E7EB] sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => {
             const Icon = step.icon;
 
             return (
               <article
                 key={step.number}
-                className={`group relative flex min-h-[235px] flex-col border-b border-r border-[#E2E8F0] bg-transparent p-5 transition-all duration-500 ease-out hover:bg-white motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[260px] sm:p-7 lg:min-h-[310px] lg:p-7 xl:p-8 ${
+                className={`group relative flex min-h-[235px] flex-col border-b border-r border-[#E5E7EB] bg-white p-5 transition-all duration-500 ease-out hover:bg-[#F8FAFC] active:bg-[#F8FAFC] motion-reduce:transform-none motion-reduce:transition-none sm:min-h-[260px] sm:p-7 lg:min-h-[310px] lg:p-7 xl:p-8 ${
                   isVisible
                     ? "translate-y-0 opacity-100"
                     : "translate-y-8 opacity-0"
@@ -117,7 +114,7 @@ export default function HowItWorks() {
                 {/* Orange corner marker */}
                 <span
                   aria-hidden="true"
-                  className="absolute -left-[1px] -top-[1px] h-[9px] w-[9px] bg-[#FF7A00] transition-all duration-300 group-hover:h-3 group-hover:w-3"
+                  className="absolute -left-[1px] -top-[1px] h-[9px] w-[9px] bg-[#FF7A00] transition-all duration-300 group-hover:h-3 group-hover:w-3 group-active:h-3 group-active:w-3"
                 />
 
                 {/* Top row */}
@@ -126,7 +123,7 @@ export default function HowItWorks() {
                     STEP {step.number}
                   </span>
 
-                  <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-white text-[#0B2545] ring-1 ring-[#E2E8F0] transition-all duration-300 group-hover:bg-[#0B2545] group-hover:text-white group-hover:ring-[#0B2545] sm:size-11">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-[#F8FAFC] text-[#0B2545] ring-1 ring-[#E5E7EB] transition-all duration-300 group-hover:bg-[#0B2545] group-hover:text-white group-hover:ring-[#0B2545] group-active:bg-[#0B2545] group-active:text-white group-active:ring-[#0B2545] sm:size-11">
                     <Icon size={20} strokeWidth={1.7} />
                   </div>
                 </div>
@@ -137,7 +134,7 @@ export default function HowItWorks() {
                     {step.title}
                   </h3>
 
-                  <p className="mt-3 font-body text-[12px] leading-[1.9] text-[#64748B] sm:mt-4 sm:text-[13px]">
+                  <p className="mt-3 font-body text-[12px] leading-[1.9] text-[#475569] sm:mt-4 sm:text-[13px]">
                     {step.description}
                   </p>
                 </div>
@@ -145,12 +142,11 @@ export default function HowItWorks() {
                 {/* Bottom hover accent */}
                 <span
                   aria-hidden="true"
-                  className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#FF7A00] transition-all duration-300 group-hover:w-full motion-reduce:transition-none"
+                  className="absolute bottom-0 left-0 h-[2px] w-0 bg-[#FF7A00] transition-all duration-300 group-hover:w-full group-active:w-full motion-reduce:transition-none"
                 />
               </article>
             );
           })}
-
         </div>
       </div>
     </section>

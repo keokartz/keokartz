@@ -1,21 +1,20 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowUpRight,
-  MessageCircle,
 } from "lucide-react";
 import {
   FaInstagram,
   FaFacebookF,
+  FaWhatsapp,
 } from "react-icons/fa";
 
 import CurrentYear from "@/components/layout/CurrentYear";
 
 // WhatsApp configuration
-const WHATSAPP_NUMBER = "916374410059";
+const WHATSAPP_NUMBER = "918825780534";
 
 const whatsappHref = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -24,18 +23,33 @@ const whatsappHref = (message: string) =>
 const navItems = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Machinery", href: "/" },
-  { label: "Gallery", href: "/gallery" },
+  { label: "Machinery", href: "/machinery" },
+  { label: "Sell Your Machine", href: "/sell-your-machine" },
   { label: "Contact", href: "/contact" },
 ];
 
 // Machinery Categories
 const categories = [
-  { name: "Injection Moulding", href: "/" },
-  { name: "PET Moulding", href: "/" },
-  { name: "Blow Moulding", href: "/" },
-  { name: "Auxiliary Equipment", href: "/" },
-  { name: "Genuine Parts", href: "/" },
+  {
+    name: "Injection Moulding",
+    href: "/machinery/injection-moulding",
+  },
+  {
+    name: "Blow Moulding",
+    href: "/machinery/blow-moulding",
+  },
+  {
+    name: "PET Moulding",
+    href: "/machinery/pet-moulding",
+  },
+  {
+    name: "Auxiliary Equipment",
+    href: "/machinery/auxiliary-equipment",
+  },
+  {
+    name: "Genuine Parts",
+    href: "/machinery/genuine-parts",
+  },
 ];
 
 // Social Links
@@ -45,16 +59,16 @@ const socialLinks = [
     href: whatsappHref(
       "Hello Keo Kartz! I would like to enquire about your industrial machinery. Please share more details."
     ),
-    icon: MessageCircle,
+    icon: FaWhatsapp,
   },
   {
     label: "Instagram",
-    href: "https://www.instagram.com/",
+    href: "https://www.instagram.com/keo_kartz.machines/",
     icon: FaInstagram,
   },
   {
     label: "Facebook",
-    href: "https://www.facebook.com/",
+    href: "https://www.facebook.com/keo.kartz",
     icon: FaFacebookF,
   },
 ];
@@ -123,9 +137,11 @@ export default function Footer() {
             </p>
 
             <h2 className="mt-5 font-heading text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-[48px]">
-              Looking for the right machinery for your
-              <br className="hidden sm:block" />
-              {" "}business?
+              Looking for Industrial
+              <br />
+              Machinery for Your
+              <br />
+              <span className="text-[#FF7A00]">Business?</span>
             </h2>
 
             <p className="mt-4 max-w-[570px] text-sm leading-7 text-white/70 sm:text-base">
@@ -137,22 +153,22 @@ export default function Footer() {
           {/* WHATSAPP CTA */}
           <a
             href={whatsappHref(
-              "Hello Keo Kartz! I'd like to discuss the right machinery for my business. Please share more details."
+              "Hello Keo Kartz! I'd like to discuss machinery for my business. Please share more details."
             )}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Talk to our team on WhatsApp"
-            className="group inline-flex min-h-12 w-fit items-center justify-center gap-2 border border-[#FF7A00] bg-[#FF7A00] px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="group inline-flex min-h-12 w-fit items-center justify-center gap-2 rounded-[6px] border border-[#FF7A00] bg-[#FF7A00] px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-[#0B2545] active:bg-white active:text-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
-            <MessageCircle
-              className="size-4 text-white transition-colors duration-200 group-hover:text-[#0B2545]"
+            <FaWhatsapp
+              className="size-4 text-white transition-colors duration-200 group-hover:text-[#0B2545] group-active:text-[#0B2545]"
               aria-hidden="true"
             />
 
-            Talk to our team on WhatsApp
+            Talk to Our Team on WhatsApp
 
             <ArrowUpRight
-              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-active:translate-x-0.5 group-active:-translate-y-0.5"
               aria-hidden="true"
             />
           </a>
@@ -163,11 +179,11 @@ export default function Footer() {
       <footer className="relative bg-transparent">
         <div className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-10 px-5 py-14 sm:gap-x-10 sm:px-10 lg:grid-cols-[1.6fr_1fr_1.3fr] lg:gap-10 lg:px-16 lg:py-16">
           {/* COLUMN 1: BRAND INFORMATION */}
-          <div className="col-span-2 lg:col-span-1">
+          <div className="col-span-2 pt-5 lg:col-span-1">
             <Link
               href="/"
               aria-label="Keo Kartz Home"
-              className="mb-3 inline-flex items-center font-logo text-[28px] font-extrabold tracking-tight transition-opacity duration-200 hover:opacity-80"
+              className="mb-3 inline-flex items-center font-signord text-[18px] leading-none tracking-normal transition-opacity duration-200 hover:opacity-80 active:opacity-80 lg:text-[22px]"
             >
               <span className="text-white">Keo</span>
               <span className="ml-2 text-[#FF7A00]">Kartz</span>
@@ -194,7 +210,7 @@ export default function Footer() {
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="w-fit text-sm text-white/80 transition-colors duration-200 hover:text-[#FF7A00] focus-visible:text-[#FF7A00]"
+                  className="w-fit text-sm text-white/80 transition-colors duration-200 hover:text-[#FF7A00] active:text-[#FF7A00] focus-visible:text-[#FF7A00]"
                 >
                   {item.label}
                 </Link>
@@ -213,7 +229,7 @@ export default function Footer() {
                 <Link
                   key={category.name}
                   href={category.href}
-                  className="w-fit text-sm text-white/80 transition-colors duration-200 hover:text-[#FF7A00] focus-visible:text-[#FF7A00]"
+                  className="w-fit text-sm text-white/80 transition-colors duration-200 hover:text-[#FF7A00] active:text-[#FF7A00] focus-visible:text-[#FF7A00]"
                 >
                   {category.name}
                 </Link>
@@ -224,14 +240,14 @@ export default function Footer() {
 
         {/* 3. BOTTOM BAR */}
         <div className="relative border-t border-white/15 bg-[#07172B]">
-          <div className="mx-auto flex max-w-[1440px] flex-col gap-5 px-5 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
+          <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 py-5 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
             {/* COPYRIGHT */}
-            <p className="text-center sm:text-left">
+            <p className="order-1 text-center sm:text-left">
               © <CurrentYear /> Keo Kartz. All rights reserved.
             </p>
 
             {/* SOCIAL MEDIA */}
-            <div className="flex items-center justify-center gap-5 sm:justify-end sm:gap-6">
+            <div className="order-2 flex items-center justify-center gap-5 sm:order-3 sm:justify-end sm:gap-6">
               {socialLinks.map((social) => {
                 const Icon = social.icon;
 
@@ -243,7 +259,7 @@ export default function Footer() {
                     rel="noopener noreferrer"
                     aria-label={social.label}
                     title={social.label}
-                    className="inline-flex min-h-10 items-center gap-2 text-white/60 transition-colors duration-200 hover:text-[#FF7A00] focus-visible:text-[#FF7A00]"
+                    className="inline-flex min-h-10 items-center gap-2 text-white/60 transition-colors duration-200 hover:text-[#FF7A00] active:text-[#FF7A00] focus-visible:text-[#FF7A00]"
                   >
                     <Icon size={16} aria-hidden="true" />
                     <span>{social.label}</span>
@@ -251,6 +267,20 @@ export default function Footer() {
                 );
               })}
             </div>
+
+            {/* DEVELOPER CREDIT */}
+            <p className="order-3 text-center text-xs text-white/50 sm:order-2 sm:text-right">
+              Designed &amp; Developed by{" "}
+              <a
+                href="https://dharaniliv.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Visit DevByDharani portfolio"
+                className="font-semibold text-[#FF7A00] underline-offset-4 transition-colors duration-200 hover:text-white hover:underline active:text-white active:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7A00]"
+              >
+                DevByDharani
+              </a>
+            </p>
           </div>
         </div>
       </footer>

@@ -1,5 +1,7 @@
 
 import type { Metadata } from "next";
+import localFont from "next/font/local";
+import { Suspense } from "react";
 import {
   Sora,
   Montserrat,
@@ -7,8 +9,14 @@ import {
 } from "next/font/google";
 
 import "./globals.css";
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
+import SiteChrome from "@/components/layout/SiteChrome";
+
+const signord = localFont({
+  src: "./fonts/signord.otf",
+  variable: "--font-signord-local",
+  display: "swap",
+  weight: "400",
+});
 
 const sora = Sora({
   subsets: ["latin"],
@@ -31,8 +39,7 @@ const inter = Inter({
   display: "swap",
 });
 
-// Replace with your actual deployed website URL.
-const siteUrl = "https://keokartz.vercel.app"; 
+const siteUrl = "https://keokartz.vercel.app";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -83,13 +90,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body
-        className={`${sora.variable} ${montserrat.variable} ${inter.variable}`}
+        className={`${signord.variable} ${sora.variable} ${montserrat.variable} ${inter.variable}`}
       >
-        <Navbar />
-        {children}
-        <Footer />
+     <Suspense fallback={<>{children}</>}>
+  <SiteChrome>{children}</SiteChrome>
+</Suspense>
       </body>
     </html>
   );
