@@ -11,7 +11,14 @@ import cloudinary from "@/lib/cloudinary";
 
 const MAX_BODY_BYTES = 16 * 1024;
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024;
-const ALLOWED_FORMATS = ["jpg", "jpeg", "png", "webp"];
+const ALLOWED_FORMATS = [
+  "jpg",
+  "jpeg",
+  "png",
+  "webp",
+  "heic",
+  "heif",
+];
 
 const imageSchema = z
   .object({

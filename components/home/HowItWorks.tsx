@@ -87,11 +87,11 @@ export default function HowItWorks() {
           </span>
 
           {/* Heading */}
-          <h2 className="mt-4 max-w-[750px] font-heading text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.15] tracking-[-0.04em] text-[#0B2545] sm:mt-5">
-            A Simple Way to Find
-            <br className="hidden sm:block" />
-            {" "}Your <span className="text-[#FF7A00]">Next Machine.</span>
-          </h2>
+        <h2 className="mt-3 max-w-[680px] font-heading text-[clamp(2rem,5vw,2.875rem)] font-bold leading-[1.15] tracking-[-0.035em] text-[#0B2545] sm:mt-4">
+  A Simple Way to Find
+  <br className="hidden sm:block" />
+  {" "}Your <span className="text-[#FF7A00]">Next Machine.</span>
+</h2>
         </div>
 
         {/* PROCESS STEPS */}

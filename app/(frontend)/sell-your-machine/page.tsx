@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -16,7 +15,7 @@ const WHATSAPP_NUMBER = "918825780534";
 const machineryOptions = [
   "Injection Moulding Machine",
   "Blow Moulding Machine",
-  "PET Moulding Machine",
+  "PET Blowing Machine",
   "Auxiliary Equipment",
   "PLC Systems",
   "Servo Systems",
@@ -193,7 +192,7 @@ export default function SellYourMachinePage() {
 
     const revealItems = page.querySelectorAll<HTMLElement>("[data-reveal]");
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
+      "(prefers-reduced-motion: reduce)",
     ).matches;
 
     // Show content immediately when the visitor prefers reduced motion.
@@ -216,7 +215,7 @@ export default function SellYourMachinePage() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
     );
 
     revealItems.forEach((item) => observer.observe(item));
@@ -225,7 +224,7 @@ export default function SellYourMachinePage() {
   }, []);
 
   const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
 
@@ -268,10 +267,7 @@ export default function SellYourMachinePage() {
       return;
     }
 
-    if (
-      formData.email.trim() &&
-      !emailRegex.test(formData.email.trim())
-    ) {
+    if (formData.email.trim() && !emailRegex.test(formData.email.trim())) {
       setError("Please enter a valid email address.");
       return;
     }
@@ -321,7 +317,7 @@ Looking forward to hearing from you.
     `.trim();
 
     const whatsappURL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-      whatsappMessage
+      whatsappMessage,
     )}`;
 
     // Open WhatsApp with the completed enquiry, then clear the form.
@@ -361,9 +357,9 @@ Looking forward to hearing from you.
             </h1>
 
             <p className="mt-5 max-w-[560px] text-sm leading-7 text-white/70 sm:mt-6 sm:text-base sm:leading-8">
-              Have used plastic processing machinery or industrial equipment
-              to sell? Share your machine details with Keo Kartz. Our team
-              would be happy to connect with you and discuss further.
+              Have used plastic processing machinery or industrial equipment to
+              sell? Share your machine details with Keo Kartz. Our team would be
+              happy to connect with you and discuss further.
             </p>
           </div>
 
@@ -372,15 +368,16 @@ Looking forward to hearing from you.
             className="relative mx-auto w-full max-w-[620px] translate-y-6 opacity-0 transition-all duration-700 ease-out motion-reduce:transition-none [transition-delay:150ms] lg:mx-0 lg:justify-self-end"
           >
             <div className="relative overflow-hidden border border-white/15 bg-[#07172B] shadow-[0_24px_65px_rgba(0,0,0,0.28)]">
-              <Image
-                src="/images/keo-hero.jpg"
-                alt="Industrial machinery in a production facility"
-                width={1200}
-                height={912}
-                priority
-                sizes="(max-width: 1024px) 100vw, 44vw"
-                className="aspect-[1.35/1] w-full object-cover sm:aspect-[1.55/1]"
-              />
+             <Image
+  src="/images/keo-hero.jpg"
+  alt="Industrial machinery in a production facility"
+  width={1200}
+  height={912}
+  priority
+  quality={85}
+  sizes="(max-width: 1024px) 100vw, 44vw"
+  className="aspect-[1.35/1] w-full object-cover sm:aspect-[1.55/1]"
+/>
 
               {/* IMAGE OVERLAY */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545]/70 via-transparent to-transparent" />
@@ -430,8 +427,8 @@ Looking forward to hearing from you.
             </h2>
 
             <p className="mx-auto mt-3 max-w-[620px] text-sm leading-7 text-[#64748B]">
-              Provide a few details about the machinery you want to sell.
-              Our team will review your enquiry and get in touch with you.
+              Provide a few details about the machinery you want to sell. Our
+              team will review your enquiry and get in touch with you.
             </p>
           </div>
 
@@ -457,7 +454,10 @@ Looking forward to hearing from you.
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
                   <div>
-                    <label htmlFor="name" className="mb-2 block text-sm font-semibold text-[#1F2937]">
+                    <label
+                      htmlFor="name"
+                      className="mb-2 block text-sm font-semibold text-[#1F2937]"
+                    >
                       Your Name <span className="text-[#FF7A00]">*</span>
                     </label>
                     <input
@@ -473,7 +473,10 @@ Looking forward to hearing from you.
                   </div>
 
                   <div>
-                    <label htmlFor="phone" className="mb-2 block text-sm font-semibold text-[#1F2937]">
+                    <label
+                      htmlFor="phone"
+                      className="mb-2 block text-sm font-semibold text-[#1F2937]"
+                    >
                       Phone Number <span className="text-[#FF7A00]">*</span>
                     </label>
                     <input
@@ -489,7 +492,10 @@ Looking forward to hearing from you.
                   </div>
 
                   <div>
-                    <label htmlFor="email" className="mb-2 block text-sm font-semibold text-[#1F2937]">
+                    <label
+                      htmlFor="email"
+                      className="mb-2 block text-sm font-semibold text-[#1F2937]"
+                    >
                       Email Address
                     </label>
                     <input
@@ -504,7 +510,10 @@ Looking forward to hearing from you.
                   </div>
 
                   <div>
-                    <label htmlFor="company" className="mb-2 block text-sm font-semibold text-[#1F2937]">
+                    <label
+                      htmlFor="company"
+                      className="mb-2 block text-sm font-semibold text-[#1F2937]"
+                    >
                       Company Name
                     </label>
                     <input
@@ -529,14 +538,19 @@ Looking forward to hearing from you.
                     Machine Details
                   </h3>
                   <p className="mt-1 text-sm text-[#64748B]">
-                    Share the basic information about the machine you want to sell.
+                    Share the basic information about the machine you want to
+                    sell.
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
                   <div>
-                    <label htmlFor="category" className="mb-2 block text-sm font-semibold text-[#1F2937]">
-                      Machinery Category <span className="text-[#FF7A00]">*</span>
+                    <label
+                      htmlFor="category"
+                      className="mb-2 block text-sm font-semibold text-[#1F2937]"
+                    >
+                      Machinery Category{" "}
+                      <span className="text-[#FF7A00]">*</span>
                     </label>
                     <CustomDropdown
                       id="category"
@@ -549,8 +563,12 @@ Looking forward to hearing from you.
                   </div>
 
                   <div>
-                    <label htmlFor="machine" className="mb-2 block text-sm font-semibold text-[#1F2937]">
-                      Machine Name / Model <span className="text-[#FF7A00]">*</span>
+                    <label
+                      htmlFor="machine"
+                      className="mb-2 block text-sm font-semibold text-[#1F2937]"
+                    >
+                      Machine Name / Model{" "}
+                      <span className="text-[#FF7A00]">*</span>
                     </label>
                     <input
                       id="machine"
@@ -565,7 +583,10 @@ Looking forward to hearing from you.
                   </div>
 
                   <div>
-                    <label htmlFor="year" className="mb-2 block text-sm font-semibold text-[#1F2937]">
+                    <label
+                      htmlFor="year"
+                      className="mb-2 block text-sm font-semibold text-[#1F2937]"
+                    >
                       Manufacturing Year
                     </label>
                     <input
@@ -582,8 +603,12 @@ Looking forward to hearing from you.
                   </div>
 
                   <div>
-                    <label htmlFor="condition" className="mb-2 block text-sm font-semibold text-[#1F2937]">
-                      Machine Condition <span className="text-[#FF7A00]">*</span>
+                    <label
+                      htmlFor="condition"
+                      className="mb-2 block text-sm font-semibold text-[#1F2937]"
+                    >
+                      Machine Condition{" "}
+                      <span className="text-[#FF7A00]">*</span>
                     </label>
                     <CustomDropdown
                       id="condition"
@@ -596,7 +621,10 @@ Looking forward to hearing from you.
                   </div>
 
                   <div>
-                    <label htmlFor="price" className="mb-2 block text-sm font-semibold text-[#1F2937]">
+                    <label
+                      htmlFor="price"
+                      className="mb-2 block text-sm font-semibold text-[#1F2937]"
+                    >
                       Expected Selling Price
                     </label>
                     <input
@@ -611,7 +639,10 @@ Looking forward to hearing from you.
                   </div>
 
                   <div>
-                    <label htmlFor="location" className="mb-2 block text-sm font-semibold text-[#1F2937]">
+                    <label
+                      htmlFor="location"
+                      className="mb-2 block text-sm font-semibold text-[#1F2937]"
+                    >
                       Machine Location <span className="text-[#FF7A00]">*</span>
                     </label>
                     <input
@@ -628,7 +659,10 @@ Looking forward to hearing from you.
                 </div>
 
                 <div className="mt-4 sm:mt-5">
-                  <label htmlFor="message" className="mb-2 block text-sm font-semibold text-[#1F2937]">
+                  <label
+                    htmlFor="message"
+                    className="mb-2 block text-sm font-semibold text-[#1F2937]"
+                  >
                     Additional Details
                   </label>
                   <textarea

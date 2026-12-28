@@ -2,14 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-} from "lucide-react";
-import {
-  FaInstagram,
-  FaFacebookF,
-  FaWhatsapp,
-} from "react-icons/fa";
+import { ArrowUpRight } from "lucide-react";
+import { FaInstagram, FaFacebookF, FaWhatsapp } from "react-icons/fa";
 
 import CurrentYear from "@/components/layout/CurrentYear";
 
@@ -23,7 +17,7 @@ const whatsappHref = (message: string) =>
 const navItems = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Machinery", href: "/machinery" },
+  { label: "Machinery", href: "/machinery/injection-moulding" },
   { label: "Sell Your Machine", href: "/sell-your-machine" },
   { label: "Contact", href: "/contact" },
 ];
@@ -39,8 +33,8 @@ const categories = [
     href: "/machinery/blow-moulding",
   },
   {
-    name: "PET Moulding",
-    href: "/machinery/pet-moulding",
+    name: "PET Blowing",
+    href: "/machinery/pet-blowing",
   },
   {
     name: "Auxiliary Equipment",
@@ -57,7 +51,7 @@ const socialLinks = [
   {
     label: "WhatsApp",
     href: whatsappHref(
-      "Hello Keo Kartz! I would like to enquire about your industrial machinery. Please share more details."
+      "Hello Keo Kartz! I would like to enquire about your industrial machinery. Please share more details.",
     ),
     icon: FaWhatsapp,
   },
@@ -93,7 +87,7 @@ export default function Footer() {
       {
         threshold: 0.08,
         rootMargin: "0px 0px -40px 0px",
-      }
+      },
     );
 
     observer.observe(element);
@@ -105,9 +99,7 @@ export default function Footer() {
     <div
       ref={footerRef}
       className={`relative mt-20 overflow-hidden bg-[#0B2545] text-white transition-all duration-700 ease-out motion-reduce:transform-none motion-reduce:transition-none ${
-        isVisible
-          ? "translate-y-0 opacity-100"
-          : "translate-y-6 opacity-0"
+        isVisible ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
       }`}
     >
       {/* ENGINEERING GRID BACKGROUND */}
@@ -119,10 +111,8 @@ export default function Footer() {
             linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px)
           `,
           backgroundSize: "56px 56px",
-          maskImage:
-            "linear-gradient(to right, black, transparent 90%)",
-          WebkitMaskImage:
-            "linear-gradient(to right, black, transparent 90%)",
+          maskImage: "linear-gradient(to right, black, transparent 90%)",
+          WebkitMaskImage: "linear-gradient(to right, black, transparent 90%)",
         }}
         aria-hidden="true"
       />
@@ -153,7 +143,7 @@ export default function Footer() {
           {/* WHATSAPP CTA */}
           <a
             href={whatsappHref(
-              "Hello Keo Kartz! I'd like to discuss machinery for my business. Please share more details."
+              "Hello Keo Kartz! I'd like to discuss machinery for my business. Please share more details.",
             )}
             target="_blank"
             rel="noopener noreferrer"
@@ -164,9 +154,7 @@ export default function Footer() {
               className="size-4 text-white transition-colors duration-200 group-hover:text-[#0B2545] group-active:text-[#0B2545]"
               aria-hidden="true"
             />
-
             Talk to Our Team on WhatsApp
-
             <ArrowUpRight
               className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-active:translate-x-0.5 group-active:-translate-y-0.5"
               aria-hidden="true"
@@ -190,8 +178,8 @@ export default function Footer() {
             </Link>
 
             <p className="max-w-sm text-sm leading-7 text-white/70">
-              Industrial machinery and manufacturing equipment for
-              evolving production needs.
+              Industrial machinery and manufacturing equipment for evolving
+              production needs.
             </p>
 
             <p className="mt-3 font-heading text-base font-semibold text-[#FF7A00]">

@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -16,6 +15,7 @@ import {
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
+import { getCloudinaryImageUrl } from "@/lib/image-optimization";
 
 type Machinery = {
   _id: string;
@@ -37,7 +37,7 @@ type Machinery = {
 const categories = [
   { value: "injection-moulding", label: "Injection Moulding" },
   { value: "blow-moulding", label: "Blow Moulding" },
-  { value: "pet-moulding", label: "PET Moulding" },
+  { value: "pet-blowing", label: "PET Blowing" },
   { value: "auxiliary-equipment", label: "Auxiliary Equipment" },
   { value: "genuine-parts", label: "Genuine Parts" },
 ];
@@ -77,7 +77,7 @@ export default function ManageMachinery() {
       setMachinery(result.machinery ?? []);
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Could not load machinery."
+        err instanceof Error ? err.message : "Could not load machinery.",
       );
     } finally {
       setLoading(false);
@@ -98,16 +98,14 @@ export default function ManageMachinery() {
         const matchesCategory =
           category === "all" || item.category === category;
 
-        const matchesStatus =
-          status === "all" || item.status === status;
+        const matchesStatus = status === "all" || item.status === status;
 
         return matchesSearch && matchesCategory && matchesStatus;
       })
       .sort((a, b) => {
         if (a.status === b.status) {
           return (
-            new Date(b.createdAt).getTime() -
-            new Date(a.createdAt).getTime()
+            new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
           );
         }
 
@@ -117,7 +115,7 @@ export default function ManageMachinery() {
 
   async function handleDelete(item: Machinery) {
     const confirmed = window.confirm(
-      `Are you sure you want to delete "${item.name}"? This action cannot be undone.`
+      `Are you sure you want to delete "${item.name}"? This action cannot be undone.`,
     );
 
     if (!confirmed) return;
@@ -138,11 +136,11 @@ export default function ManageMachinery() {
       }
 
       setMachinery((current) =>
-        current.filter((product) => product._id !== item._id)
+        current.filter((product) => product._id !== item._id),
       );
     } catch (err) {
       setError(
-        err instanceof Error ? err.message : "Could not delete machinery."
+        err instanceof Error ? err.message : "Could not delete machinery.",
       );
     } finally {
       setDeletingId(null);
@@ -150,11 +148,11 @@ export default function ManageMachinery() {
   }
 
   const availableCount = machinery.filter(
-    (item) => item.status === "available"
+    (item) => item.status === "available",
   ).length;
 
   const outOfStockCount = machinery.filter(
-    (item) => item.status === "out-of-stock"
+    (item) => item.status === "out-of-stock",
   ).length;
 
   const inputClass =
@@ -163,50 +161,48 @@ export default function ManageMachinery() {
   return (
     <div className="min-h-screen w-full bg-[#F8FAFC] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <div className="mx-auto w-full max-w-7xl">
-
         {/* Top navigation */}
-<div className="mb-7">
-  <Link
-    href="/admin/dashboard"
-    className="inline-flex cursor-pointer items-center gap-2 rounded-lg text-sm font-medium text-slate-500 transition-colors duration-200 hover:text-[#FF7A00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] focus-visible:ring-offset-2"
-  >
-    <ArrowLeft size={17} />
-    Back to Dashboard
-  </Link>
-</div>
+        <div className="mb-7">
+          <Link
+            href="/admin/dashboard"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-lg text-sm font-medium text-slate-500 transition-colors duration-200 hover:text-[#FF7A00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] focus-visible:ring-offset-2"
+          >
+            <ArrowLeft size={17} />
+            Back to Dashboard
+          </Link>
+        </div>
 
-{/* Page heading */}
-<div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-  <div>
-    <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[#FF7A00]">
-      Product Catalogue
-    </p>
+        {/* Page heading */}
+        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+          <div>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-[#FF7A00]">
+              Product Catalogue
+            </p>
 
-    <h1 className="font-montserrat text-2xl font-bold tracking-tight text-[#0B2545] sm:text-3xl">
-      Manage Machinery
-    </h1>
+            <h1 className="font-montserrat text-2xl font-bold tracking-tight text-[#0B2545] sm:text-3xl">
+              Manage Machinery
+            </h1>
 
-    <p className="mt-2 max-w-lg text-sm leading-6 text-slate-500">
-      View, organise and manage your machinery products from one place.
-    </p>
-  </div>
+            <p className="mt-2 max-w-lg text-sm leading-6 text-slate-500">
+              View, organise and manage your machinery products from one place.
+            </p>
+          </div>
 
-  <Link
-    href="/admin/dashboard/add-machinery"
-    className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#FF7A00] px-5 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e96e00] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] focus-visible:ring-offset-2 active:translate-y-0 sm:w-auto"
-  >
-    <Plus size={18} />
-    Add Machinery
-    <ArrowUpRight
-      size={16}
-      className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-    />
-  </Link>
-</div>
+          <Link
+            href="/admin/dashboard/add-machinery"
+            className="group inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#FF7A00] px-5 py-3 text-sm font-bold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#e96e00] hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] focus-visible:ring-offset-2 active:translate-y-0 sm:w-auto"
+          >
+            <Plus size={18} />
+            Add Machinery
+            <ArrowUpRight
+              size={16}
+              className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            />
+          </Link>
+        </div>
 
         {/* Summary cards */}
         <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-3">
-
           <div className="group rounded-xl border border-slate-200 border-t-[3px] border-t-[#0B2545] bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-slate-300 hover:shadow-md">
             <div className="flex items-center justify-between">
               <p className="text-sm font-medium text-slate-500">
@@ -219,16 +215,12 @@ export default function ManageMachinery() {
             <p className="mt-3 font-montserrat text-3xl font-bold text-[#0B2545]">
               {machinery.length}
             </p>
-            <p className="mt-1 text-xs text-slate-400">
-              Products in catalogue
-            </p>
+            <p className="mt-1 text-xs text-slate-400">Products in catalogue</p>
           </div>
 
           <div className="group rounded-xl border border-slate-200 border-t-[3px] border-t-emerald-500 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-emerald-200 hover:shadow-md">
             <div className="flex items-center justify-between">
-              <p className="text-sm font-medium text-slate-500">
-                Available
-              </p>
+              <p className="text-sm font-medium text-slate-500">Available</p>
               <div className="rounded-lg bg-emerald-50 p-2.5 text-emerald-600 transition-colors group-hover:bg-emerald-100">
                 <CheckCircle2 size={19} />
               </div>
@@ -236,16 +228,12 @@ export default function ManageMachinery() {
             <p className="mt-3 font-montserrat text-3xl font-bold text-emerald-600">
               {availableCount}
             </p>
-            <p className="mt-1 text-xs text-slate-400">
-              Currently available
-            </p>
+            <p className="mt-1 text-xs text-slate-400">Currently available</p>
           </div>
 
           <div className="group rounded-xl border border-slate-200 border-t-[3px] border-t-slate-400 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-slate-300 hover:shadow-md">
             <div className="flex items-center justify-between">
-              <p className="text-sm font-medium text-slate-500">
-                Out of Stock
-              </p>
+              <p className="text-sm font-medium text-slate-500">Out of Stock</p>
               <div className="rounded-lg bg-slate-100 p-2.5 text-slate-500 transition-colors group-hover:bg-slate-200">
                 <AlertCircle size={19} />
               </div>
@@ -253,11 +241,8 @@ export default function ManageMachinery() {
             <p className="mt-3 font-montserrat text-3xl font-bold text-slate-600">
               {outOfStockCount}
             </p>
-            <p className="mt-1 text-xs text-slate-400">
-              Currently unavailable
-            </p>
+            <p className="mt-1 text-xs text-slate-400">Currently unavailable</p>
           </div>
-
         </div>
 
         {/* Filters */}
@@ -326,7 +311,6 @@ export default function ManageMachinery() {
 
         {/* Machinery list */}
         <div className="mt-7 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 px-4 py-4 sm:px-5">
             <div>
               <h2 className="font-montserrat text-sm font-bold text-[#0B2545] sm:text-base">
@@ -344,10 +328,7 @@ export default function ManageMachinery() {
 
           {loading ? (
             <div className="flex min-h-52 items-center justify-center gap-3 text-sm text-slate-500">
-              <LoaderCircle
-                size={20}
-                className="animate-spin text-[#FF7A00]"
-              />
+              <LoaderCircle size={20} className="animate-spin text-[#FF7A00]" />
               Loading products...
             </div>
           ) : filteredMachinery.length === 0 ? (
@@ -388,10 +369,12 @@ export default function ManageMachinery() {
                   {/* Product image */}
                   <div className="flex h-36 w-full shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-100 bg-[#F8FAFC] p-3 sm:h-24 sm:w-32">
                     <img
-                      src={item.image.url}
-                      alt={item.name}
-                      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                    />
+  src={getCloudinaryImageUrl(item.image.url, 800)}
+  alt={item.name}
+  loading="lazy"
+  decoding="async"
+  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+/>
                   </div>
 
                   {/* Product details */}
@@ -427,7 +410,7 @@ export default function ManageMachinery() {
                       type="button"
                       onClick={() =>
                         router.push(
-                          `/admin/dashboard/manage-machinery/${item._id}/edit`
+                          `/admin/dashboard/manage-machinery/${item._id}/edit`,
                         )
                       }
                       className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-semibold text-[#0B2545] transition-all duration-200 hover:border-[#FF7A00] hover:bg-orange-50/60 hover:text-[#FF7A00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7A00] focus-visible:ring-offset-2 active:scale-[0.98] sm:flex-none"

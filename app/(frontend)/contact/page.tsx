@@ -1,7 +1,12 @@
-
 "use client";
 
-import { useEffect, useRef, useState, type ChangeEvent, type SyntheticEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type SyntheticEvent,
+} from "react";
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -12,11 +17,7 @@ import {
   AlertCircle,
   ChevronDown,
 } from "lucide-react";
-import {
-  FaInstagram,
-  FaFacebookF,
-  FaWhatsapp,
-} from "react-icons/fa";
+import { FaInstagram, FaFacebookF, FaWhatsapp } from "react-icons/fa";
 
 const WHATSAPP_NUMBER = "918825780534";
 const PHONE_NUMBER = "+918825780534";
@@ -26,21 +27,20 @@ const whatsappHref = (message: string) =>
   `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
 const emailHref = `mailto:${EMAIL_ADDRESS}?subject=${encodeURIComponent(
-  "Machinery Enquiry - Keo Kartz"
+  "Machinery Enquiry - Keo Kartz",
 )}&body=${encodeURIComponent(
-  "Hello Keo Kartz,\n\nI would like to enquire about your industrial machinery. Please share more details.\n\nThank you."
+  "Hello Keo Kartz,\n\nI would like to enquire about your industrial machinery. Please share more details.\n\nThank you.",
 )}`;
 
 const machineryOptions = [
   "Injection Moulding",
   "Blow Moulding",
-  "PET Moulding",
+  "PET Blowing",
   "Auxiliary Equipment",
   "Genuine Parts",
   "Multiple Categories",
   "Other / Not Sure",
 ];
-
 
 type CustomDropdownProps = {
   id: string;
@@ -170,7 +170,7 @@ export default function ContactPage() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" },
     );
 
     revealItems.forEach((item) => observer.observe(item));
@@ -189,7 +189,7 @@ export default function ContactPage() {
   const [error, setError] = useState("");
 
   const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>,
   ) => {
     const { name, value } = e.target;
 
@@ -296,13 +296,17 @@ Looking forward to hearing from you.
               "linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px)",
             backgroundSize: "56px 56px",
             maskImage: "linear-gradient(to right, black, transparent 90%)",
-            WebkitMaskImage: "linear-gradient(to right, black, transparent 90%)",
+            WebkitMaskImage:
+              "linear-gradient(to right, black, transparent 90%)",
           }}
         />
 
         <div className="relative mx-auto grid max-w-[1440px] gap-8 px-5 py-12 sm:px-10 sm:py-16 lg:grid-cols-[1fr_0.85fr] lg:items-center lg:px-16 lg:py-20">
           {/* LEFT: HERO COPY */}
-          <div data-reveal className="relative z-10 translate-y-6 opacity-0 transition-all duration-700 ease-out">
+          <div
+            data-reveal
+            className="relative z-10 translate-y-6 opacity-0 transition-all duration-700 ease-out"
+          >
             <p className="font-heading text-xs font-bold uppercase leading-relaxed tracking-[0.2em] text-[#FF7A00]">
               Contact / Keo Kartz
             </p>
@@ -317,7 +321,6 @@ Looking forward to hearing from you.
               information? Get in touch with our team. We're here to help you
               explore the right solutions for your business.
             </p>
-
           </div>
 
           {/* RIGHT: MACHINERY IMAGE */}
@@ -327,14 +330,15 @@ Looking forward to hearing from you.
           >
             <div className="relative overflow-hidden border border-white/15 bg-[#07172B] shadow-[0_24px_65px_rgba(0,0,0,0.28)]">
               <Image
-                src="/images/keo-hero.jpg"
-                alt="Machinery and moulding equipment in a production facility"
-                width={1200}
-                height={912}
-                priority
-                sizes="(max-width: 1024px) 100vw, 44vw"
-                className="aspect-[1.35/1] w-full object-cover sm:aspect-[1.55/1]"
-              />
+  src="/images/keo-hero.jpg"
+  alt="Machinery and moulding equipment in a production facility"
+  width={1200}
+  height={912}
+  priority
+  quality={85}
+  sizes="(max-width: 1024px) 100vw, 44vw"
+  className="aspect-[1.35/1] w-full object-cover sm:aspect-[1.55/1]"
+/>
 
               {/* IMAGE OVERLAY */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545]/70 via-transparent to-transparent" />
@@ -371,7 +375,10 @@ Looking forward to hearing from you.
       <section className="mt-1 bg-[#F8FAFC] px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-12">
           {/* LEFT CONTACT INFORMATION */}
-          <div data-reveal className="relative translate-y-6 overflow-hidden rounded-2xl bg-[#0B2545] p-6 text-white opacity-0 transition-all duration-700 ease-out sm:p-8 lg:p-10">
+          <div
+            data-reveal
+            className="relative translate-y-6 overflow-hidden rounded-2xl bg-[#0B2545] p-6 text-white opacity-0 transition-all duration-700 ease-out sm:p-8 lg:p-10"
+          >
             <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#FF7A00]/10 blur-3xl" />
 
             <div className="relative">
@@ -393,7 +400,7 @@ Looking forward to hearing from you.
                 {/* WHATSAPP */}
                 <a
                   href={whatsappHref(
-                    "Hello Keo Kartz! I would like to enquire about your industrial machinery. Please share more details."
+                    "Hello Keo Kartz! I would like to enquire about your industrial machinery. Please share more details.",
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -432,15 +439,11 @@ Looking forward to hearing from you.
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-medium text-white/50">
-                      Phone
-                    </p>
+                    <p className="text-xs font-medium text-white/50">Phone</p>
                     <p className="mt-1 text-base font-semibold text-white">
                       +91 88257 80534
                     </p>
-                    <p className="mt-1 text-xs text-white/50">
-                      Give us a call
-                    </p>
+                    <p className="mt-1 text-xs text-white/50">Give us a call</p>
                   </div>
 
                   <ArrowUpRight
@@ -460,9 +463,7 @@ Looking forward to hearing from you.
                   </div>
 
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs font-medium text-white/50">
-                      Email
-                    </p>
+                    <p className="text-xs font-medium text-white/50">Email</p>
                     <p className="mt-1 break-all text-base font-semibold text-white">
                       {EMAIL_ADDRESS}
                     </p>
@@ -507,7 +508,7 @@ Looking forward to hearing from you.
 
                   <a
                     href={whatsappHref(
-                      "Hello Keo Kartz! I would like to enquire about your industrial machinery. Please share more details."
+                      "Hello Keo Kartz! I would like to enquire about your industrial machinery. Please share more details.",
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -521,20 +522,20 @@ Looking forward to hearing from you.
 
               {/* BOTTOM NOTE */}
               <div className="mt-10 flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-4">
-                <CheckCircle2
-                  size={20}
-                  className="shrink-0 text-[#FF7A00]"
-                />
+                <CheckCircle2 size={20} className="shrink-0 text-[#FF7A00]" />
                 <p className="text-xs leading-5 text-white/65">
-                  Have a specific machinery requirement? Send us an enquiry
-                  and let's discuss it.
+                  Have a specific machinery requirement? Send us an enquiry and
+                  let's discuss it.
                 </p>
               </div>
             </div>
           </div>
 
           {/* RIGHT ENQUIRY FORM */}
-          <div data-reveal className="translate-y-6 rounded-2xl border border-[#E5E7EB] bg-white p-5 opacity-0 shadow-sm transition-all duration-700 ease-out [transition-delay:150ms] sm:p-8 lg:p-10">
+          <div
+            data-reveal
+            className="translate-y-6 rounded-2xl border border-[#E5E7EB] bg-white p-5 opacity-0 shadow-sm transition-all duration-700 ease-out [transition-delay:150ms] sm:p-8 lg:p-10"
+          >
             <div>
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#FF7A00]">
                 Send an enquiry
@@ -545,11 +546,17 @@ Looking forward to hearing from you.
               </h2>
 
               <p className="mt-3 text-sm leading-7 text-[#64748B]">
-                Share a few details about your machinery needs, and our team will get back to you with the information and guidance you need.
+                Share a few details about your machinery needs, and our team
+                will get back to you with the information and guidance you need.
               </p>
             </div>
 
-            <form noValidate onSubmit={handleSubmit} className="mt-9 space-y-5" autoComplete="off">
+            <form
+              noValidate
+              onSubmit={handleSubmit}
+              className="mt-9 space-y-5"
+              autoComplete="off"
+            >
               {/* NAME AND PHONE */}
               <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
@@ -642,8 +649,7 @@ Looking forward to hearing from you.
                   htmlFor="category"
                   className="mb-2 block text-sm font-semibold text-[#1F2937]"
                 >
-                  Machinery Category{" "}
-                  <span className="text-[#FF7A00]">*</span>
+                  Machinery Category <span className="text-[#FF7A00]">*</span>
                 </label>
 
                 <CustomDropdown

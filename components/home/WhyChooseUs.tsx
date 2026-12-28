@@ -207,10 +207,7 @@ export default function WhyChooseUs() {
           </div>
 
           <div className="max-w-[510px] lg:justify-self-end lg:pb-1">
-            <span
-              aria-hidden="true"
-              className="mb-4 block h-[3px] w-12 bg-[#FF7A00] sm:mb-5"
-            />
+           
 
             <p className="font-body text-[13px] leading-[1.9] text-[#64748B] sm:text-[15px]">
               We make it easier to explore machinery options with

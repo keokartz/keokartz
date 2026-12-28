@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-
+import type { Metadata } from "next";
 import dbConnect from "@/lib/mongodb";
 import Machinery from "@/models/Machinery";
 import MachineryCategoryPage from "@/components/machinery/MachineryCategoryPage";
@@ -10,17 +10,41 @@ import {
   type MachineryProduct,
 } from "@/data/machinery";
 
+export const metadata: Metadata = {
+  title: "Plastic Processing Auxiliary Equipment",
+  description:
+    "Explore auxiliary equipment at Keo Kartz, including supporting systems for plastic processing machinery and manufacturing operations.",
+  alternates: {
+    canonical: "/machinery/auxiliary-equipment",
+  },
+  openGraph: {
+    title: "Auxiliary Equipment | Keo Kartz",
+    description:
+      "Discover supporting equipment and systems for plastic processing machinery. Explore available equipment at Keo Kartz.",
+    url: "/machinery/auxiliary-equipment",
+    type: "website",
+    images: ["/images/keo-hero.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Auxiliary Equipment | Keo Kartz",
+    description:
+      "Explore auxiliary equipment and supporting systems at Keo Kartz.",
+    images: ["/images/keo-hero.jpg"],
+  },
+};
+
 async function MachineryProducts() {
   await connection();
   await dbConnect();
 
-  const categoryInfo = machineryCategories["blow-moulding"];
+  const categoryInfo = machineryCategories["auxiliary-equipment"];
 
   const manualCategoryProducts =
     getManualProductsForCategory(categoryInfo.href);
 
   const productsFromDB = await Machinery.find({
-    category: "blow-moulding",
+    category: "auxiliary-equipment",
   })
     .sort({ status: 1, createdAt: -1 })
     .lean();

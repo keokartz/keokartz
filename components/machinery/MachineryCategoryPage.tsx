@@ -9,6 +9,10 @@ import type {
   MachineryCategory,
   MachineryProduct,
 } from "@/data/machinery";
+import {
+  cloudinaryImageLoader,
+  isCloudinaryImage,
+} from "@/lib/image-optimization";
 
 const WHATSAPP_NUMBER = "918825780534";
 const PRODUCTS_PER_PAGE = 18;
@@ -63,19 +67,25 @@ function ProductCard({
           aria-label={`View full image of ${product.name}`}
           className="absolute inset-0 z-10 size-full cursor-pointer active:opacity-90"
         >
-          <Image
-            src={product.image}
-            alt={product.name}
-            draggable={false}
-            onDragStart={(event) => event.preventDefault()}
-            fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            className={`object-cover transition-transform duration-700 ease-out ${
-              isAvailable
-                ? "group-hover/image:scale-105"
-                : "grayscale opacity-55"
-            }`}
-          />
+        <Image
+  src={product.image}
+  alt={product.name}
+  loader={
+    isCloudinaryImage(product.image)
+      ? cloudinaryImageLoader
+      : undefined
+  }
+  draggable={false}
+  onDragStart={(event) => event.preventDefault()}
+  fill
+  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"
+  quality={85}
+  className={`object-cover transition-transform duration-700 ease-out ${
+    isAvailable
+      ? "group-hover/image:scale-105"
+      : "grayscale opacity-55"
+  }`}
+/>
         </button>
       </div>
 
@@ -382,16 +392,17 @@ export default function MachineryCategoryPage({
           >
             <div className="relative overflow-hidden border border-white/15 bg-[#07172B] shadow-[0_24px_65px_rgba(0,0,0,0.28)]">
               <Image
-                src="/images/keo-hero.jpg"
-                alt={`${category.name} machinery at Keo Kartz`}
-                draggable={false}
-                onDragStart={(event) => event.preventDefault()}
-                width={1200}
-                height={912}
-                priority
-                sizes="(max-width: 1024px) 100vw, 44vw"
-                className="aspect-[1.35/1] w-full object-cover sm:aspect-[1.55/1]"
-              />
+  src="/images/keo-hero.jpg"
+  alt={`${category.name} machinery at Keo Kartz`}
+  draggable={false}
+  onDragStart={(event) => event.preventDefault()}
+  width={1200}
+  height={912}
+  priority
+  quality={85}
+  sizes="(max-width: 1024px) 100vw, 620px"
+  className="aspect-[1.35/1] w-full object-cover sm:aspect-[1.55/1]"
+/>
 
               {/* IMAGE OVERLAY */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545]/70 via-transparent to-transparent" />
@@ -539,45 +550,80 @@ export default function MachineryCategoryPage({
       </section>
 
       {/* IMAGE LIGHTBOX */}
-      {selectedProduct && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#06172D]/90 p-4 backdrop-blur-sm sm:p-8"
-          onClick={() => setSelectedProduct(null)}
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${selectedProduct.name} image preview`}
-        >
-          <button
-            type="button"
-            onClick={() => setSelectedProduct(null)}
-            aria-label="Close image preview"
-            className="absolute right-5 top-5 z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-white/30 bg-white/10 text-white transition-colors hover:bg-white hover:text-[#0B2545] active:bg-white active:text-[#0B2545] sm:right-8 sm:top-8"
-          >
-            <X size={22} />
-          </button>
+{selectedProduct && (
+  <div
+    className="fixed inset-0 z-[100] flex items-center justify-center bg-[#06172D]/90 p-4 backdrop-blur-sm sm:p-8"
+    onClick={() => setSelectedProduct(null)}
+    role="dialog"
+    aria-modal="true"
+    aria-label={`${selectedProduct.name} image preview`}
+  >
+    {/* CLOSE BUTTON */}
+    <button
+      type="button"
+      onClick={() => setSelectedProduct(null)}
+      aria-label="Close image preview"
+      className="absolute right-5 top-5 z-20 grid size-11 cursor-pointer place-items-center rounded-full border border-white/30 bg-white/10 text-white transition-colors hover:bg-white hover:text-[#0B2545] active:bg-white active:text-[#0B2545] sm:right-8 sm:top-8"
+    >
+      <X size={22} />
+    </button>
 
-          <div
-            className="flex w-full max-w-[1100px] flex-col items-center"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="relative h-[70vh] w-full">
-              <Image
-                src={selectedProduct.image}
-                alt={selectedProduct.name}
-                draggable={false}
-                onDragStart={(event) => event.preventDefault()}
-                fill
-                sizes="100vw"
-                className="object-contain"
-              />
-            </div>
+    {/* IMAGE CONTENT */}
+    <div className="flex w-full max-w-[1100px] flex-col items-center">
+      <div className="relative h-[70vh] w-full">
+        <Image
+          src={selectedProduct.image}
+          alt={selectedProduct.name}
+          loader={
+            isCloudinaryImage(selectedProduct.image)
+              ? cloudinaryImageLoader
+              : undefined
+          }
+          draggable={false}
+          onDragStart={(event) => event.preventDefault()}
+          fill
+          sizes="(max-width: 768px) 100vw, 1100px"
+          quality={85}
+          className="object-contain"
+          onClick={(event) => {
+            const img = event.currentTarget;
+            const rect = img.getBoundingClientRect();
 
-            <h3 className="mt-5 text-center font-heading text-lg font-semibold text-white sm:text-xl">
-              {selectedProduct.name}
-            </h3>
-          </div>
-        </div>
-      )}
+            if (!img.naturalWidth || !img.naturalHeight) return;
+
+            const scale = Math.min(
+              rect.width / img.naturalWidth,
+              rect.height / img.naturalHeight
+            );
+
+            const renderedWidth = img.naturalWidth * scale;
+            const renderedHeight = img.naturalHeight * scale;
+
+            const imageLeft =
+              rect.left + (rect.width - renderedWidth) / 2;
+
+            const imageTop =
+              rect.top + (rect.height - renderedHeight) / 2;
+
+            const clickedActualImage =
+              event.clientX >= imageLeft &&
+              event.clientX <= imageLeft + renderedWidth &&
+              event.clientY >= imageTop &&
+              event.clientY <= imageTop + renderedHeight;
+
+            if (clickedActualImage) {
+              event.stopPropagation();
+            }
+          }}
+        />
+      </div>
+
+      <h3 className="mt-5 text-center font-heading text-lg font-semibold text-white sm:text-xl">
+        {selectedProduct.name}
+      </h3>
+    </div>
+  </div>
+)}
     </main>
   );
 }

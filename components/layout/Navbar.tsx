@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -27,8 +26,8 @@ const machineryLinks = [
     number: "02",
   },
   {
-    label: "PET Moulding",
-    href: "/machinery/pet-moulding",
+    label: "PET Blowing",
+    href: "/machinery/pet-blowing",
     number: "03",
   },
   {
@@ -100,9 +99,7 @@ export default function Navbar() {
         setIsMachineryOpen(false);
 
         if (isMobileMenuOpen) {
-          if (
-            mobileMenuRef.current?.contains(document.activeElement)
-          ) {
+          if (mobileMenuRef.current?.contains(document.activeElement)) {
             mobileMenuButtonRef.current?.focus();
           }
 
@@ -335,27 +332,27 @@ export default function Navbar() {
               aria-controls="mobile-navigation"
               className="flex h-11 w-11 items-center justify-center rounded-lg text-[#0B2545] transition-colors duration-200 hover:bg-[#F3F4F6] active:bg-[#F3F4F6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A00]"
             >
-             <span className="relative flex h-6 w-6 items-center justify-center">
-  <span
-    className={`absolute h-[2.5px] w-[22px] rounded-full transition-all duration-300 ease-in-out ${
-      isMobileMenuOpen
-        ? "rotate-45 bg-[#FF7A00]"
-        : "-translate-y-[5px] bg-[#0B2545]"
-    }`}
-  >
-    {!isMobileMenuOpen && (
-      <span className="absolute right-0 top-0 h-full w-[8px] rounded-full bg-[#FF7A00]" />
-    )}
-  </span>
+              <span className="relative flex h-6 w-6 items-center justify-center">
+                <span
+                  className={`absolute h-[2.5px] w-[22px] rounded-full transition-all duration-300 ease-in-out ${
+                    isMobileMenuOpen
+                      ? "rotate-45 bg-[#FF7A00]"
+                      : "-translate-y-[5px] bg-[#0B2545]"
+                  }`}
+                >
+                  {!isMobileMenuOpen && (
+                    <span className="absolute right-0 top-0 h-full w-[8px] rounded-full bg-[#FF7A00]" />
+                  )}
+                </span>
 
-  <span
-    className={`absolute h-[2.5px] w-[22px] rounded-full transition-all duration-300 ease-in-out ${
-      isMobileMenuOpen
-        ? "-rotate-45 bg-[#FF7A00]"
-        : "translate-y-[5px] bg-[#0B2545]"
-    }`}
-  />
-</span>
+                <span
+                  className={`absolute h-[2.5px] w-[22px] rounded-full transition-all duration-300 ease-in-out ${
+                    isMobileMenuOpen
+                      ? "-rotate-45 bg-[#FF7A00]"
+                      : "translate-y-[5px] bg-[#0B2545]"
+                  }`}
+                />
+              </span>
             </button>
           </div>
         </div>
@@ -403,9 +400,7 @@ export default function Navbar() {
           <div className="border-b border-[#F1F5F9]">
             <button
               type="button"
-              onClick={() =>
-                setIsMobileMachineryOpen((previous) => !previous)
-              }
+              onClick={() => setIsMobileMachineryOpen((previous) => !previous)}
               aria-expanded={isMobileMachineryOpen}
               className={`flex min-h-[50px] w-full items-center justify-between border-0 bg-transparent py-3.5 text-left font-body text-[14px] font-medium leading-5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A00] ${
                 isMachineryActive

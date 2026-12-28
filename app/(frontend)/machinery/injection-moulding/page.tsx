@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
+import type { Metadata } from "next";
 
 import dbConnect from "@/lib/mongodb";
 import Machinery from "@/models/Machinery";
@@ -10,17 +11,41 @@ import {
   type MachineryProduct,
 } from "@/data/machinery";
 
+export const metadata: Metadata = {
+  title: "Used Injection Moulding Machines",
+  description:
+    "Explore used injection moulding machines at Keo Kartz. View available machinery, specifications and equipment for different plastic manufacturing applications.",
+  alternates: {
+    canonical: "/machinery/injection-moulding",
+  },
+  openGraph: {
+    title: "Injection Moulding Machines | Keo Kartz",
+    description:
+      "Discover injection moulding machinery for plastic component manufacturing. Explore equipment details and enquire with Keo Kartz.",
+    url: "/machinery/injection-moulding",
+    type: "website",
+    images: ["/images/keo-hero.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Injection Moulding Machines | Keo Kartz",
+    description:
+      "Explore injection moulding machinery and specifications at Keo Kartz.",
+    images: ["/images/keo-hero.jpg"],
+  },
+};
+
 async function MachineryProducts() {
   await connection();
   await dbConnect();
 
-  const categoryInfo = machineryCategories["pet-moulding"];
+  const categoryInfo = machineryCategories["injection-moulding"];
 
   const manualCategoryProducts =
     getManualProductsForCategory(categoryInfo.href);
 
   const productsFromDB = await Machinery.find({
-    category: "pet-moulding",
+    category: "injection-moulding",
   })
     .sort({ status: 1, createdAt: -1 })
     .lean();

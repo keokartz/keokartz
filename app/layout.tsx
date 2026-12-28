@@ -1,15 +1,9 @@
 
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import { Suspense } from "react";
-import {
-  Sora,
-  Montserrat,
-  Inter,
-} from "next/font/google";
+import { Sora, Montserrat, Inter } from "next/font/google";
 
 import "./globals.css";
-import SiteChrome from "@/components/layout/SiteChrome";
 
 const signord = localFont({
   src: "./fonts/signord.otf",
@@ -41,48 +35,103 @@ const inter = Inter({
 
 const siteUrl = "https://keokartz.vercel.app";
 
+const siteName = "Keo Kartz";
+
+const siteDescription =
+  "Explore industrial machinery solutions from Keo Kartz, including injection moulding machines, blow moulding machines, PET moulding equipment, auxiliary equipment and genuine spare parts.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+
+  applicationName: siteName,
 
   title: {
     default: "Keo Kartz | Industrial Machinery Solutions",
     template: "%s | Keo Kartz",
   },
 
-  description:
-    "Explore industrial machinery solutions from Keo Kartz, including injection moulding, PET moulding, blow moulding and auxiliary equipment.",
+  description: siteDescription,
+
+ keywords: [
+  "Keo Kartz",
+  "industrial machinery supplier",
+  "used industrial machinery",
+  "used plastic processing machinery",
+  "used injection moulding machines",
+  "injection moulding machinery",
+  "used blow moulding machines",
+  "blow moulding machinery",
+  "PET blowing machines",
+  "PET bottle blowing machinery",
+  "plastic processing equipment",
+  "plastic machinery auxiliary equipment",
+  "industrial automation systems",
+  "PLC systems",
+  "servo systems",
+  "industrial machinery spare parts",
+  "genuine machinery spare parts",
+  "plastic manufacturing equipment",
+  "industrial machinery solutions",
+],
 
   openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: siteUrl,
+    siteName,
     title: "Keo Kartz | Industrial Machinery Solutions",
-    description:
-      "Your trusted partner for used industrial machinery, auxiliary equipment and genuine spare parts.",
-    url: "/",
-    siteName: "Keo Kartz",
+    description: siteDescription,
     images: [
       {
-        url: "/meta.jpg",
-        width: 1200,
-        height: 630,
+        url: "/images/keo-hero.jpg",
         alt: "Keo Kartz - Industrial Machinery Solutions",
       },
     ],
-    locale: "en_IN",
-    type: "website",
   },
 
   twitter: {
     card: "summary_large_image",
     title: "Keo Kartz | Industrial Machinery Solutions",
-    description:
-      "Your trusted partner for industrial machinery solutions.",
-    images: ["/meta.jpg"],
+    description: siteDescription,
+    images: [
+      {
+        url: "/images/keo-hero.jpg",
+        alt: "Keo Kartz - Industrial Machinery Solutions",
+      },
+    ],
   },
 
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
+
+  category: "business",
 };
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: siteName,
+    url: siteUrl,
+    description: siteDescription,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: siteName,
+    url: siteUrl,
+    inLanguage: "en-IN",
+  },
+];
 
 export default function RootLayout({
   children,
@@ -94,9 +143,14 @@ export default function RootLayout({
       <body
         className={`${signord.variable} ${sora.variable} ${montserrat.variable} ${inter.variable}`}
       >
-     <Suspense fallback={<>{children}</>}>
-  <SiteChrome>{children}</SiteChrome>
-</Suspense>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData),
+          }}
+        />
+
+        {children}
       </body>
     </html>
   );

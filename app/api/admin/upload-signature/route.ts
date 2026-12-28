@@ -4,7 +4,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/auth";
 import cloudinary from "@/lib/cloudinary";
 
-const ALLOWED_FORMATS = "jpg,jpeg,png,webp";
+const ALLOWED_FORMATS = "jpg,jpeg,png,webp,heic,heif";
 
 function jsonResponse(body: object, status = 200) {
   return NextResponse.json(body, {

@@ -4,6 +4,10 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
+import {
+  cloudinaryImageLoader,
+  isCloudinaryImage,
+} from "@/lib/image-optimization";
 
 const WHATSAPP_NUMBER = "918825780534";
 
@@ -645,13 +649,19 @@ const { TOTAL, ITEMS, START_INDEX, REBASE_SHIFT, REBASE_BEFORE, REBASE_AFTER } =
                       aria-label={`View full image of ${machine.name}`}
                       className="absolute inset-0 z-10 block size-full cursor-pointer"
                     >
-                      <Image
+                     <Image
   src={machine.image}
   alt={machine.name}
+  loader={
+    isCloudinaryImage(machine.image)
+      ? cloudinaryImageLoader
+      : undefined
+  }
   fill
   draggable={false}
   onDragStart={(event) => event.preventDefault()}
   sizes="(max-width: 640px) 84vw, (max-width: 1024px) 47vw, 32vw"
+  quality={85}
   className="cursor-pointer object-cover transition-transform duration-700 ease-out group-hover/image:scale-105"
 />
                     </button>
@@ -770,42 +780,48 @@ const { TOTAL, ITEMS, START_INDEX, REBASE_SHIFT, REBASE_BEFORE, REBASE_AFTER } =
               <Image
   src={selectedMachine.image}
   alt={selectedMachine.name}
+  loader={
+    isCloudinaryImage(selectedMachine.image)
+      ? cloudinaryImageLoader
+      : undefined
+  }
   fill
   draggable={false}
   onDragStart={(event) => event.preventDefault()}
-  sizes="100vw"
+  sizes="(max-width: 768px) 100vw, 1100px"
+  quality={85}
   className="object-contain"
-                onClick={(event) => {
-                  const img = event.currentTarget;
-                  const rect = img.getBoundingClientRect();
+  onClick={(event) => {
+    const img = event.currentTarget;
+    const rect = img.getBoundingClientRect();
 
-                  if (!img.naturalWidth || !img.naturalHeight) return;
+    if (!img.naturalWidth || !img.naturalHeight) return;
 
-                  const scale = Math.min(
-                    rect.width / img.naturalWidth,
-                    rect.height / img.naturalHeight
-                  );
+    const scale = Math.min(
+      rect.width / img.naturalWidth,
+      rect.height / img.naturalHeight
+    );
 
-                  const renderedWidth = img.naturalWidth * scale;
-                  const renderedHeight = img.naturalHeight * scale;
+    const renderedWidth = img.naturalWidth * scale;
+    const renderedHeight = img.naturalHeight * scale;
 
-                  const imageLeft =
-                    rect.left + (rect.width - renderedWidth) / 2;
+    const imageLeft =
+      rect.left + (rect.width - renderedWidth) / 2;
 
-                  const imageTop =
-                    rect.top + (rect.height - renderedHeight) / 2;
+    const imageTop =
+      rect.top + (rect.height - renderedHeight) / 2;
 
-                  const clickedActualImage =
-                    event.clientX >= imageLeft &&
-                    event.clientX <= imageLeft + renderedWidth &&
-                    event.clientY >= imageTop &&
-                    event.clientY <= imageTop + renderedHeight;
+    const clickedActualImage =
+      event.clientX >= imageLeft &&
+      event.clientX <= imageLeft + renderedWidth &&
+      event.clientY >= imageTop &&
+      event.clientY <= imageTop + renderedHeight;
 
-                  if (clickedActualImage) {
-                    event.stopPropagation();
-                  }
-                }}
-              />
+    if (clickedActualImage) {
+      event.stopPropagation();
+    }
+  }}
+/>
             </div>
 
             <h3 className="mt-5 text-center font-heading text-lg font-semibold text-white sm:text-xl">

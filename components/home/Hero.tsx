@@ -1,10 +1,6 @@
-
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ArrowUpRight,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 // Machinery Categories
 const categories = [
@@ -17,8 +13,8 @@ const categories = [
     href: "/machinery/blow-moulding",
   },
   {
-    name: "PET Moulding",
-    href: "/machinery/pet-moulding",
+    name: "PET Blowing",
+    href: "/machinery/pet-blowing",
   },
   {
     name: "Auxiliary Equipment",
@@ -47,15 +43,13 @@ export default function Hero() {
           <h1 className="max-w-[680px] font-heading text-[clamp(2.75rem,9vw,5.6rem)] font-bold leading-[1.08] tracking-[0.02em] text-white sm:text-[clamp(2.5rem,6.2vw,5.6rem)] sm:leading-[1.06] sm:tracking-[0.005em]">
             Powering Industries
             <br />
-            with{" "}
-            <span className="text-[#FF7A00]">
-              Reliable Machinery.
-            </span>
+            with <span className="text-[#FF7A00]">Reliable Machinery.</span>
           </h1>
 
           {/* Subtext */}
           <p className="mt-5 max-w-[495px] font-body text-sm leading-7 text-white/75 sm:mt-6 sm:text-base sm:leading-8">
-            Discover dependable industrial machinery solutions designed to meet modern manufacturing demands and support your production journey.
+            Discover dependable industrial machinery solutions designed to meet
+            modern manufacturing demands and support your production journey.
           </p>
 
           {/* Action Buttons */}
@@ -66,7 +60,6 @@ export default function Hero() {
               className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md bg-[#FF7A00] px-5 font-body text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#E06B00] active:bg-[#E06B00] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white min-[420px]:w-auto sm:px-6 motion-reduce:transition-none"
             >
               Explore Our Machines
-
               <ArrowRight
                 className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 group-active:translate-x-1 motion-reduce:transition-none"
                 aria-hidden="true"
@@ -79,7 +72,6 @@ export default function Hero() {
               className="group inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-md border border-white/35 px-5 font-body text-sm font-semibold text-white transition-colors duration-200 hover:bg-white hover:text-[#0B2545] active:bg-white active:text-[#0B2545] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white min-[420px]:w-auto sm:px-6 motion-reduce:transition-none"
             >
               Contact Us
-
               <ArrowUpRight
                 className="size-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-active:-translate-y-0.5 group-active:translate-x-0.5 motion-reduce:transition-none"
                 aria-hidden="true"
@@ -98,14 +90,15 @@ export default function Hero() {
 
           {/* Main Image */}
           <div className="relative aspect-[1.2] overflow-hidden bg-[#1E2631] sm:aspect-[1.42]">
-            <Image
-              src="/images/keo-hero.jpg"
-              alt="Industrial injection moulding machinery in a modern manufacturing facility"
-              fill
-              priority
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 55vw"
-              className="object-cover"
-            />
+           <Image
+  src="/images/keo-hero.jpg"
+  alt="Industrial injection moulding machinery in a modern manufacturing facility"
+  fill
+  priority
+  quality={90}
+  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 55vw"
+  className="object-cover"
+/>
 
             {/* Image Gradient */}
             <div className="absolute inset-0 bg-gradient-to-r from-[#0B2545]/30 via-transparent to-transparent" />

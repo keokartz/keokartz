@@ -22,26 +22,24 @@ const categories = [
     imageAlt: "Blow moulding machinery",
     href: "/machinery/blow-moulding",
   },
-  {
-    name: "PET Moulding",
-    description:
-      "Equipment for PET preform and bottle production applications.",
-    image: "/images/category-3.jpg",
-    imageAlt: "PET moulding machinery",
-    href: "/machinery/pet-moulding",
-  },
+{
+  name: "PET Blowing",
+  description:
+    "Explore machinery for producing PET bottles and containers from preforms.",
+  image: "/images/category-3.jpg",
+  imageAlt: "PET bottle blowing machinery for plastic bottle production",
+  href: "/machinery/pet-blowing",
+},
   {
     name: "Auxiliary Equipment",
-    description:
-      "Explore supporting systems for plastics processing lines.",
+    description: "Explore supporting systems for plastics processing lines.",
     image: "/images/category-4.jpg",
     imageAlt: "Auxiliary plastic processing equipment",
     href: "/machinery/auxiliary-equipment",
   },
   {
     name: "Genuine Parts",
-    description:
-      "Find genuine components and spare parts for your machinery.",
+    description: "Find genuine components and spare parts for your machinery.",
     image: "/images/category-5.jpg",
     imageAlt: "Genuine machinery spare parts",
     href: "/machinery/genuine-parts",
@@ -131,9 +129,7 @@ export default function MachineryCategories() {
     let closestDistance = Infinity;
 
     cards.forEach((card, index) => {
-      const distance = Math.abs(
-        card.getBoundingClientRect().left - trackLeft
-      );
+      const distance = Math.abs(card.getBoundingClientRect().left - trackLeft);
 
       if (distance < closestDistance) {
         closestDistance = distance;
@@ -177,7 +173,7 @@ export default function MachineryCategories() {
         });
       });
     },
-    [getCardPosition]
+    [getCardPosition],
   );
 
   // Rebase only when approaching the outer copies.
@@ -195,7 +191,7 @@ export default function MachineryCategories() {
         jumpToCardInstant(newIndex);
       }
     },
-    [jumpToCardInstant]
+    [jumpToCardInstant],
   );
 
   // Schedule the next slide after the current movement and interaction pause.
@@ -205,15 +201,11 @@ export default function MachineryCategories() {
   const scheduleAutoSlide = useCallback(() => {
     clearAutoTimer();
 
-    const pauseRemaining = Math.max(
-      0,
-      pauseUntilRef.current - Date.now()
-    );
+    const pauseRemaining = Math.max(0, pauseUntilRef.current - Date.now());
 
     const intervalRemaining = Math.max(
       0,
-      AUTO_INTERVAL -
-        (Date.now() - lastMovementCompletedAtRef.current)
+      AUTO_INTERVAL - (Date.now() - lastMovementCompletedAtRef.current),
     );
 
     const delay = Math.max(pauseRemaining, intervalRemaining);
@@ -236,10 +228,7 @@ export default function MachineryCategories() {
       const track = trackRef.current;
       if (!track) return;
 
-      const index = Math.max(
-        0,
-        Math.min(requestedIndex, ITEMS.length - 1)
-      );
+      const index = Math.max(0, Math.min(requestedIndex, ITEMS.length - 1));
 
       clearAutoTimer();
       cancelSlideAnimation();
@@ -288,7 +277,7 @@ export default function MachineryCategories() {
 
       animationFrameRef.current = requestAnimationFrame(animate);
     },
-    [clearAutoTimer, cancelSlideAnimation, getCardPosition]
+    [clearAutoTimer, cancelSlideAnimation, getCardPosition],
   );
 
   moveToRef.current = moveTo;
@@ -303,7 +292,7 @@ export default function MachineryCategories() {
       // Count consecutive clicks from the current target.
       moveTo(targetIndexRef.current + direction);
     },
-    [clearAutoTimer, moveTo]
+    [clearAutoTimer, moveTo],
   );
 
   // Called when a user or automatic slide has finished moving.
@@ -337,10 +326,7 @@ export default function MachineryCategories() {
       clearTimeout(settleTimerRef.current);
     }
 
-    settleTimerRef.current = setTimeout(
-      finishScrolling,
-      SCROLL_FALLBACK
-    );
+    settleTimerRef.current = setTimeout(finishScrolling, SCROLL_FALLBACK);
   }, [finishScrolling]);
 
   // Set the initial visible category to category 1.
@@ -368,7 +354,12 @@ export default function MachineryCategories() {
         clearTimeout(settleTimerRef.current);
       }
     };
-  }, [getCardPosition, scheduleAutoSlide, clearAutoTimer, cancelSlideAnimation]);
+  }, [
+    getCardPosition,
+    scheduleAutoSlide,
+    clearAutoTimer,
+    cancelSlideAnimation,
+  ]);
 
   // Listen for completed movement.
   useEffect(() => {
@@ -432,7 +423,7 @@ export default function MachineryCategories() {
           observer.disconnect();
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.12 },
     );
 
     observer.observe(section);
@@ -447,7 +438,6 @@ export default function MachineryCategories() {
       className="overflow-hidden bg-[#F8FAFC] py-16 sm:py-20 lg:py-24"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10 lg:px-16">
-
         {/* Section heading */}
         <div
           className={`max-w-[760px] transition-all duration-700 ease-out motion-reduce:transition-none ${
@@ -458,13 +448,13 @@ export default function MachineryCategories() {
             Our Machinery
           </p>
 
-         <h2 className="mt-4 font-montserrat text-3xl font-bold leading-tight text-[#0B2545] sm:text-4xl lg:text-[46px]">
-  A Range Built Around{" "}
-  <span className="text-[#FF7A00]">Your Process</span>
-</h2>
+          <h2 className="mt-4 font-montserrat text-3xl font-bold leading-tight text-[#0B2545] sm:text-4xl lg:text-[46px]">
+            A Range Built Around{" "}
+            <span className="text-[#FF7A00]">Your Process</span>
+          </h2>
           <p className="mt-4 max-w-[590px] text-sm leading-7 text-[#4B5563] sm:text-base">
-            Explore the equipment categories that support today's
-            manufacturing requirements.
+            Explore the equipment categories that support today's manufacturing
+            requirements.
           </p>
         </div>
 
@@ -483,73 +473,75 @@ export default function MachineryCategories() {
               onPointerCancel={handlePointerRelease}
               className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:gap-5 sm:px-2 sm:py-4"
             >
-            {repeatedItems.map((category, index) => (
-              <Link
-                key={`${category.name}-${index}`}
-                href={category.href}
-                aria-label={`Explore ${category.name} machinery`}
-                className="group relative block h-[355px] w-[84%] shrink-0 snap-start overflow-hidden rounded-xl bg-[#0B2545] shadow-[0_5px_18px_rgba(11,37,69,0.16)] transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(11,37,69,0.22)] active:shadow-[0_14px_32px_rgba(11,37,69,0.22)] sm:h-[365px] sm:w-[48%] lg:h-[375px] lg:w-[32%]"
-              >
-                <Image
-                  src={category.image}
-                  alt={category.imageAlt}
-                  fill
-                  sizes="(max-width: 640px) 84vw, (max-width: 1024px) 48vw, 32vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105"
-                />
+              {repeatedItems.map((category, index) => (
+                <Link
+                  key={`${category.name}-${index}`}
+                  href={category.href}
+                  aria-label={`Explore ${category.name} machinery`}
+                  className="group relative block h-[355px] w-[84%] shrink-0 snap-start overflow-hidden rounded-xl bg-[#0B2545] shadow-[0_5px_18px_rgba(11,37,69,0.16)] transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_rgba(11,37,69,0.22)] active:shadow-[0_14px_32px_rgba(11,37,69,0.22)] sm:h-[365px] sm:w-[48%] lg:h-[375px] lg:w-[32%]"
+                >
+                 <Image
+  src={category.image}
+  alt={category.imageAlt}
+  fill
+  loading="lazy"
+  quality={85}
+  sizes="(max-width: 640px) 84vw, (max-width: 1024px) 48vw, 32vw"
+  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105"
+/>
 
-                {/* Dark image overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#06172D]/95 via-[#0B2545]/35 to-[#0B2545]/10" />
+                  {/* Dark image overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#06172D]/95 via-[#0B2545]/35 to-[#0B2545]/10" />
 
-                {/* Top row */}
-                <div className="absolute inset-x-5 top-5 flex items-center justify-between sm:inset-x-6 sm:top-6">
-<span className="font-mono text-sm font-bold tracking-[0.08em] text-white">
-  {String((index % TOTAL) + 1).padStart(2, "0")}
-</span>
-                  <span className="grid size-10 place-items-center border border-white/50 bg-[#0B2545]/30 text-white transition-all duration-300 group-hover:border-[#FF7A00] group-hover:bg-[#FF7A00] group-active:border-[#FF7A00] group-active:bg-[#FF7A00]">
-                    <ArrowUpRight size={18} />
-                  </span>
-                </div>
+                  {/* Top row */}
+                  <div className="absolute inset-x-5 top-5 flex items-center justify-between sm:inset-x-6 sm:top-6">
+                    <span className="font-mono text-sm font-bold tracking-[0.08em] text-white">
+                      {String((index % TOTAL) + 1).padStart(2, "0")}
+                    </span>
+                    <span className="grid size-10 place-items-center border border-white/50 bg-[#0B2545]/30 text-white transition-all duration-300 group-hover:border-[#FF7A00] group-hover:bg-[#FF7A00] group-active:border-[#FF7A00] group-active:bg-[#FF7A00]">
+                      <ArrowUpRight size={18} />
+                    </span>
+                  </div>
 
-                {/* Bottom content */}
-                <div className="absolute inset-x-5 bottom-6 sm:inset-x-6 sm:bottom-7">
-                  <span className="font-montserrat text-xs font-bold normal-case tracking-normal text-[#FF9A3D] sm:text-sm">
-                    Explore Equipment
-                  </span>
+                  {/* Bottom content */}
+                  <div className="absolute inset-x-5 bottom-6 sm:inset-x-6 sm:bottom-7">
+                    <span className="font-montserrat text-xs font-bold normal-case tracking-normal text-[#FF9A3D] sm:text-sm">
+                      Explore Equipment
+                    </span>
 
-                  <h3 className="mt-3 font-montserrat text-xl font-bold leading-snug text-white sm:text-2xl">
-                    {category.name}
-                  </h3>
+                    <h3 className="mt-3 font-montserrat text-xl font-bold leading-snug text-white sm:text-2xl">
+                      {category.name}
+                    </h3>
 
-                  <p className="mt-2 max-w-[290px] text-xs leading-6 text-white/85 sm:text-[13px]">
-                    {category.description}
-                  </p>
-                </div>
-              </Link>
-            ))}
+                    <p className="mt-2 max-w-[290px] text-xs leading-6 text-white/85 sm:text-[13px]">
+                      {category.description}
+                    </p>
+                  </div>
+                </Link>
+              ))}
             </div>
           </div>
 
           {/* Navigation controls — desktop only */}
-<div className="mt-5 hidden items-center justify-end gap-2 lg:flex">
-  <button
-    type="button"
-    onClick={() => handleNavigation(-1)}
-    aria-label="Previous category"
-    className="grid size-11 cursor-pointer place-items-center rounded-md border border-[#D9DEE5] bg-white text-[#0B2545] transition-all duration-300 hover:border-[#0B2545] hover:bg-[#0B2545] hover:text-white active:border-[#0B2545] active:bg-[#0B2545] active:text-white"
-  >
-    <ArrowLeft size={18} />
-  </button>
+          <div className="mt-5 hidden items-center justify-end gap-2 lg:flex">
+            <button
+              type="button"
+              onClick={() => handleNavigation(-1)}
+              aria-label="Previous category"
+              className="grid size-11 cursor-pointer place-items-center rounded-md border border-[#D9DEE5] bg-white text-[#0B2545] transition-all duration-300 hover:border-[#0B2545] hover:bg-[#0B2545] hover:text-white active:border-[#0B2545] active:bg-[#0B2545] active:text-white"
+            >
+              <ArrowLeft size={18} />
+            </button>
 
-  <button
-    type="button"
-    onClick={() => handleNavigation(1)}
-    aria-label="Next category"
-    className="grid size-11 cursor-pointer place-items-center rounded-md bg-[#0B2545] text-white transition-all duration-300 hover:bg-[#FF7A00] active:bg-[#FF7A00]"
-  >
-    <ArrowRight size={18} />
-  </button>
-</div>
+            <button
+              type="button"
+              onClick={() => handleNavigation(1)}
+              aria-label="Next category"
+              className="grid size-11 cursor-pointer place-items-center rounded-md bg-[#0B2545] text-white transition-all duration-300 hover:bg-[#FF7A00] active:bg-[#FF7A00]"
+            >
+              <ArrowRight size={18} />
+            </button>
+          </div>
         </div>
       </div>
     </section>

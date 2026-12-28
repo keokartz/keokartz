@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -20,11 +19,12 @@ import {
   FileText,
   Save,
 } from "lucide-react";
+import { getCloudinaryImageUrl } from "@/lib/image-optimization";
 
 const categories = [
   { value: "injection-moulding", label: "Injection Moulding" },
   { value: "blow-moulding", label: "Blow Moulding" },
-  { value: "pet-moulding", label: "PET Moulding" },
+  { value: "pet-blowing", label: "PET Blowing" },
   { value: "auxiliary-equipment", label: "Auxiliary Equipment" },
   { value: "genuine-parts", label: "Genuine Parts" },
 ];
@@ -67,17 +67,45 @@ type UploadSignature = {
 
 const MAX_IMAGE_SIZE = 8 * 1024 * 1024;
 
-const ALLOWED_TYPES = [
+// HEIC/HEIF MIME types can vary between browsers and operating systems.
+const ALLOWED_MIME_TYPES = [
   "image/jpeg",
   "image/png",
   "image/webp",
+  "image/heic",
+  "image/heif",
+  "image/heic-sequence",
+  "image/heif-sequence",
 ];
 
-function isValidPrice(value: string) {
+const ALLOWED_EXTENSIONS = ["jpg", "jpeg", "png", "webp", "heic", "heif"];
+const BROWSER_PREVIEW_MIME_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const BROWSER_PREVIEW_EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
+
+function getFileExtension(file: File) {
+  return file.name.split(".").pop()?.toLowerCase() ?? "";
+}
+
+function isAllowedImage(file: File) {
+  const extension = getFileExtension(file);
+
   return (
-    /^\d+(?:\.\d{1,2})?$/.test(value) &&
-    Number.isFinite(Number(value))
+    ALLOWED_MIME_TYPES.includes(file.type) ||
+    ALLOWED_EXTENSIONS.includes(extension)
   );
+}
+
+function canPreviewImageInBrowser(file: File) {
+  const extension = getFileExtension(file);
+
+  return (
+    BROWSER_PREVIEW_MIME_TYPES.includes(file.type) ||
+    BROWSER_PREVIEW_EXTENSIONS.includes(extension)
+  );
+}
+
+function isValidPrice(value: string) {
+  return /^\d+(?:\.\d{1,2})?$/.test(value) && Number.isFinite(Number(value));
 }
 
 export default function EditMachineryForm() {
@@ -91,13 +119,11 @@ export default function EditMachineryForm() {
   const [price, setPrice] = useState("");
   const [category, setCategory] = useState("");
 
-  const [status, setStatus] = useState<
-    "available" | "out-of-stock"
-  >("available");
+  const [status, setStatus] = useState<"available" | "out-of-stock">(
+    "available",
+  );
 
-  const [specifications, setSpecifications] = useState<
-    Specification[]
-  >([
+  const [specifications, setSpecifications] = useState<Specification[]>([
     { label: "", value: "" },
     { label: "", value: "" },
     { label: "", value: "" },
@@ -107,8 +133,7 @@ export default function EditMachineryForm() {
   const [newImage, setNewImage] = useState<File | null>(null);
   const [preview, setPreview] = useState("");
 
-  const [originalValues, setOriginalValues] =
-    useState<FormValues | null>(null);
+  const [originalValues, setOriginalValues] = useState<FormValues | null>(null);
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -119,20 +144,15 @@ export default function EditMachineryForm() {
 
     async function loadProduct() {
       try {
-        const response = await fetch(
-          `/api/admin/machinery/${id}`,
-          {
-            cache: "no-store",
-            credentials: "same-origin",
-          }
-        );
+        const response = await fetch(`/api/admin/machinery/${id}`, {
+          cache: "no-store",
+          credentials: "same-origin",
+        });
 
         const result = await response.json();
 
         if (!response.ok || !result.success) {
-          throw new Error(
-            result.message || "Could not load machinery."
-          );
+          throw new Error(result.message || "Could not load machinery.");
         }
 
         if (!active) return;
@@ -163,9 +183,7 @@ export default function EditMachineryForm() {
       } catch (err) {
         if (active) {
           setError(
-            err instanceof Error
-              ? err.message
-              : "Could not load product."
+            err instanceof Error ? err.message : "Could not load product.",
           );
         }
       } finally {
@@ -189,17 +207,15 @@ export default function EditMachineryForm() {
     return () => URL.revokeObjectURL(objectUrl);
   }, [newImage]);
 
-  function handleImageChange(
-    event: ChangeEvent<HTMLInputElement>
-  ) {
+  function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
     setError("");
 
     const file = event.target.files?.[0];
 
     if (!file) return;
 
-    if (!ALLOWED_TYPES.includes(file.type)) {
-      setError("Please select a JPG, PNG or WebP image.");
+    if (!isAllowedImage(file)) {
+      setError("Please select a JPG, PNG, WebP, HEIC or HEIF image.");
       event.target.value = "";
       return;
     }
@@ -216,28 +232,22 @@ export default function EditMachineryForm() {
   function updateSpecification(
     index: number,
     field: keyof Specification,
-    value: string
+    value: string,
   ) {
     setSpecifications((current) =>
       current.map((item, i) =>
-        i === index
-          ? { ...item, [field]: value }
-          : item
-      )
+        i === index ? { ...item, [field]: value } : item,
+      ),
     );
   }
 
   async function uploadImage(file: File) {
-    const signatureResponse = await fetch(
-      "/api/admin/upload-signature",
-      {
-        method: "POST",
-        credentials: "same-origin",
-      }
-    );
+    const signatureResponse = await fetch("/api/admin/upload-signature", {
+      method: "POST",
+      credentials: "same-origin",
+    });
 
-    const signatureData =
-      (await signatureResponse.json()) as UploadSignature;
+    const signatureData = (await signatureResponse.json()) as UploadSignature;
 
     if (!signatureResponse.ok || !signatureData.success) {
       throw new Error("Could not prepare image upload.");
@@ -247,31 +257,23 @@ export default function EditMachineryForm() {
 
     formData.append("file", file);
     formData.append("api_key", signatureData.apiKey);
-    formData.append(
-      "timestamp",
-      String(signatureData.timestamp)
-    );
+    formData.append("timestamp", String(signatureData.timestamp));
     formData.append("folder", signatureData.folder);
     formData.append("signature", signatureData.signature);
-    formData.append(
-      "allowed_formats",
-      signatureData.allowedFormats
-    );
+    formData.append("allowed_formats", signatureData.allowedFormats);
 
     const response = await fetch(
       `https://api.cloudinary.com/v1_1/${signatureData.cloudName}/image/upload`,
       {
         method: "POST",
         body: formData,
-      }
+      },
     );
 
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(
-        result.error?.message || "Image upload failed."
-      );
+      throw new Error(result.error?.message || "Image upload failed.");
     }
 
     if (
@@ -297,31 +299,22 @@ export default function EditMachineryForm() {
 
   const hasChanges =
     originalValues !== null &&
-    (
-      newImage !== null ||
-      JSON.stringify(currentValues) !==
-        JSON.stringify(originalValues)
-    );
+    (newImage !== null ||
+      JSON.stringify(currentValues) !== JSON.stringify(originalValues));
 
-  async function handleSubmit(
-    event: SyntheticEvent<HTMLFormElement>
-  ) {
+  async function handleSubmit(event: SyntheticEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
 
     if (!hasChanges || !product) return;
 
     if (!isValidPrice(price)) {
-      setError(
-        "Please enter a valid price using numbers only."
-      );
+      setError("Please enter a valid price using numbers only.");
       return;
     }
 
     if (
-      specifications.some(
-        (item) => !item.label.trim() || !item.value.trim()
-      )
+      specifications.some((item) => !item.label.trim() || !item.value.trim())
     ) {
       setError("Please complete all four specifications.");
       return;
@@ -330,47 +323,38 @@ export default function EditMachineryForm() {
     setSaving(true);
 
     try {
-      const image = newImage
-        ? await uploadImage(newImage)
-        : product.image;
+      const image = newImage ? await uploadImage(newImage) : product.image;
 
-      const response = await fetch(
-        `/api/admin/machinery/${id}`,
-        {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          credentials: "same-origin",
-          body: JSON.stringify({
-            name,
-            price,
-            category,
-            image,
-            specifications: specifications.map((spec) => ({
-              label: spec.label,
-              value: spec.value,
-            })),
-            status,
-          }),
-        }
-      );
+      const response = await fetch(`/api/admin/machinery/${id}`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          name,
+          price,
+          category,
+          image,
+          specifications: specifications.map((spec) => ({
+            label: spec.label,
+            value: spec.value,
+          })),
+          status,
+        }),
+      });
 
       const result = await response.json();
 
       if (!response.ok || !result.success) {
-        throw new Error(
-          result.message || "Could not update machinery."
-        );
+        throw new Error(result.message || "Could not update machinery.");
       }
 
       router.push("/admin/dashboard/manage-machinery");
       router.refresh();
     } catch (err) {
       setError(
-        err instanceof Error
-          ? err.message
-          : "Could not update machinery."
+        err instanceof Error ? err.message : "Could not update machinery.",
       );
     } finally {
       setSaving(false);
@@ -380,20 +364,15 @@ export default function EditMachineryForm() {
   const inputClass =
     "mt-2.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 outline-none transition-all placeholder:text-slate-400 hover:border-slate-300 focus:border-[#FF7A00] focus:ring-4 focus:ring-[#FF7A00]/10";
 
-  const labelClass =
-    "block text-sm font-semibold text-[#0B2545]";
+  const labelClass = "block text-sm font-semibold text-[#0B2545]";
 
-  const sectionTitleClass =
-    "font-montserrat text-lg font-bold text-[#0B2545]";
+  const sectionTitleClass = "font-montserrat text-lg font-bold text-[#0B2545]";
 
   if (loading) {
     return (
       <div className="flex min-h-screen w-full items-center justify-center bg-[#F8FAFC]">
         <div className="flex flex-col items-center gap-3">
-          <LoaderCircle
-            size={32}
-            className="animate-spin text-[#FF7A00]"
-          />
+          <LoaderCircle size={32} className="animate-spin text-[#FF7A00]" />
           <p className="text-sm font-medium text-slate-500">
             Loading machinery details...
           </p>
@@ -420,9 +399,7 @@ export default function EditMachineryForm() {
 
           <button
             type="button"
-            onClick={() =>
-              router.push("/admin/dashboard/manage-machinery")
-            }
+            onClick={() => router.push("/admin/dashboard/manage-machinery")}
             className="mt-6 inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-[#0B2545] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#12365f] focus:outline-none focus:ring-4 focus:ring-[#0B2545]/15"
           >
             <ArrowLeft size={16} />
@@ -436,13 +413,10 @@ export default function EditMachineryForm() {
   return (
     <div className="min-h-screen w-full bg-[#F8FAFC] px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       <div className="mx-auto w-full max-w-4xl">
-
         {/* Back navigation */}
         <button
           type="button"
-          onClick={() =>
-            router.push("/admin/dashboard/manage-machinery")
-          }
+          onClick={() => router.push("/admin/dashboard/manage-machinery")}
           className="mb-6 inline-flex cursor-pointer items-center gap-2 rounded-lg text-sm font-semibold text-slate-500 transition hover:text-[#FF7A00] focus:outline-none focus:ring-4 focus:ring-[#FF7A00]/10"
         >
           <ArrowLeft size={17} />
@@ -492,32 +466,48 @@ export default function EditMachineryForm() {
           </div>
 
           <div className="space-y-8 p-5 sm:p-7">
-
             {/* Product image */}
             <section>
               <div className="mb-4">
-                <h2 className={sectionTitleClass}>
-                  Product Image
-                </h2>
+                <h2 className={sectionTitleClass}>Product Image</h2>
                 <p className="mt-1 text-sm text-slate-500">
-                  Your current image is displayed below. Upload a new image if you want to replace it.
+                  Your current image is displayed below. Upload a new image if
+                  you want to replace it.
                 </p>
               </div>
 
               <div className="grid gap-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] sm:items-center">
                 <div className="relative flex min-h-[220px] items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-[#F8FAFC] p-3">
                   {preview ? (
-                    <img
-                      src={preview}
-                      alt={name || "Machinery image"}
-                      className="h-56 w-full object-contain"
-                    />
+                    newImage && !canPreviewImageInBrowser(newImage) ? (
+                      <div className="flex h-56 w-full flex-col items-center justify-center gap-3 rounded-lg bg-slate-100 px-5 text-center">
+                        <ImagePlus size={34} className="text-[#FF7A00]" />
+                        <div>
+                          <p className="text-sm font-semibold text-[#0B2545]">
+                            HEIC / HEIF image selected
+                          </p>
+                          <p className="mt-1 max-w-xs break-all text-xs text-slate-500">
+                            {newImage.name}
+                          </p>
+                          <p className="mt-2 text-xs text-slate-500">
+                            Preview may not be supported in this browser. The
+                            original file will still be uploaded.
+                          </p>
+                        </div>
+                      </div>
+                    ) : (
+                     <img
+  src={getCloudinaryImageUrl(preview, 800)}
+  alt={name || "Machinery image"}
+  loading="lazy"
+  decoding="async"
+  className="h-56 w-full object-contain"
+/>
+                    )
                   ) : (
                     <div className="flex flex-col items-center gap-2 text-slate-400">
                       <ImagePlus size={34} />
-                      <span className="text-sm">
-                        No image available
-                      </span>
+                      <span className="text-sm">No image available</span>
                     </div>
                   )}
 
@@ -546,7 +536,8 @@ export default function EditMachineryForm() {
                   </h3>
 
                   <p className="mt-1 text-sm leading-6 text-slate-500">
-                    Choose a high-quality image to display this machinery on your website.
+                    Choose a high-quality image to display this machinery on
+                    your website.
                   </p>
 
                   <label className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-lg border border-[#FF7A00]/30 bg-orange-50 px-4 py-2.5 text-sm font-semibold text-[#D96500] transition hover:border-[#FF7A00] hover:bg-orange-100 focus-within:ring-4 focus-within:ring-[#FF7A00]/10">
@@ -555,14 +546,14 @@ export default function EditMachineryForm() {
 
                     <input
                       type="file"
-                      accept="image/jpeg,image/png,image/webp"
+                      accept=".jpg,.jpeg,.png,.webp,.heic,.heif,image/jpeg,image/png,image/webp,image/heic,image/heif"
                       onChange={handleImageChange}
                       className="hidden"
                     />
                   </label>
 
                   <p className="mt-3 text-xs text-slate-400">
-                    JPG, PNG or WebP · Maximum 8 MB
+                    JPG, PNG, WebP, HEIC or HEIF · Maximum 8 MB
                   </p>
 
                   {newImage && (
@@ -580,9 +571,7 @@ export default function EditMachineryForm() {
             {/* Basic information */}
             <section>
               <div className="mb-5">
-                <h2 className={sectionTitleClass}>
-                  Basic Information
-                </h2>
+                <h2 className={sectionTitleClass}>Basic Information</h2>
                 <p className="mt-1 text-sm text-slate-500">
                   Update the main details of this machinery.
                 </p>
@@ -628,10 +617,7 @@ export default function EditMachineryForm() {
                     <option value="">Select category</option>
 
                     {categories.map((item) => (
-                      <option
-                        key={item.value}
-                        value={item.value}
-                      >
+                      <option key={item.value} value={item.value}>
                         {item.label}
                       </option>
                     ))}
@@ -643,11 +629,7 @@ export default function EditMachineryForm() {
                   <select
                     value={status}
                     onChange={(e) =>
-                      setStatus(
-                        e.target.value as
-                          | "available"
-                          | "out-of-stock"
-                      )
+                      setStatus(e.target.value as "available" | "out-of-stock")
                     }
                     className={`${inputClass} cursor-pointer`}
                   >
@@ -663,9 +645,7 @@ export default function EditMachineryForm() {
             {/* Specifications */}
             <section>
               <div className="mb-5">
-                <h2 className={sectionTitleClass}>
-                  Specifications
-                </h2>
+                <h2 className={sectionTitleClass}>Specifications</h2>
                 <p className="mt-1 text-sm text-slate-500">
                   Update the four specifications displayed for this machinery.
                 </p>
@@ -695,11 +675,7 @@ export default function EditMachineryForm() {
                           maxLength={50}
                           value={spec.label}
                           onChange={(e) =>
-                            updateSpecification(
-                              index,
-                              "label",
-                              e.target.value
-                            )
+                            updateSpecification(index, "label", e.target.value)
                           }
                           placeholder="e.g. Capacity"
                           className={inputClass}
@@ -713,11 +689,7 @@ export default function EditMachineryForm() {
                           maxLength={100}
                           value={spec.value}
                           onChange={(e) =>
-                            updateSpecification(
-                              index,
-                              "value",
-                              e.target.value
-                            )
+                            updateSpecification(index, "value", e.target.value)
                           }
                           placeholder="e.g. 250 Tons"
                           className={inputClass}
@@ -752,7 +724,8 @@ export default function EditMachineryForm() {
                     Unsaved changes
                   </p>
                   <p className="mt-0.5 text-xs leading-5 text-blue-700">
-                    You have made changes to this machinery. Save your changes to update the product.
+                    You have made changes to this machinery. Save your changes
+                    to update the product.
                   </p>
                 </div>
               </div>
@@ -783,10 +756,7 @@ export default function EditMachineryForm() {
                 >
                   {saving ? (
                     <>
-                      <LoaderCircle
-                        size={17}
-                        className="animate-spin"
-                      />
+                      <LoaderCircle size={17} className="animate-spin" />
                       Saving Changes...
                     </>
                   ) : (

@@ -73,6 +73,8 @@ export default function WhoWeAre() {
                 src="/images/who-we-are.jpg"
                 alt="Industrial machinery at a manufacturing facility"
                 fill
+                loading="lazy"
+                quality={90}
                 sizes="(max-width: 1024px) 100vw, 45vw"
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025] motion-reduce:transition-none"
               />

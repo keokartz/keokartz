@@ -56,15 +56,16 @@ const nextConfig: NextConfig = {
     },
   },
 
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "res.cloudinary.com",
-        pathname: "/s25ywzl1/image/upload/**",
-      },
-    ],
-  },
+images: {
+  qualities: [75, 85, 90],
+  remotePatterns: [
+    {
+      protocol: "https",
+      hostname: "res.cloudinary.com",
+      pathname: "/s25ywzl1/image/upload/**",
+    },
+  ],
+},
 };
 
 export default nextConfig;

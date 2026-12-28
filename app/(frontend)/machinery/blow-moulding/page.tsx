@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { connection } from "next/server";
-
+import type { Metadata } from "next";
 import dbConnect from "@/lib/mongodb";
 import Machinery from "@/models/Machinery";
 import MachineryCategoryPage from "@/components/machinery/MachineryCategoryPage";
@@ -10,17 +10,41 @@ import {
   type MachineryProduct,
 } from "@/data/machinery";
 
+export const metadata: Metadata = {
+  title: "Used Blow Moulding Machines",
+  description:
+    "Explore blow moulding machines at Keo Kartz for manufacturing hollow plastic products, bottles and containers. View machinery details and specifications.",
+  alternates: {
+    canonical: "/machinery/blow-moulding",
+  },
+  openGraph: {
+    title: "Blow Moulding Machines | Keo Kartz",
+    description:
+      "Discover blow moulding machinery for hollow plastic product manufacturing. Explore equipment details and enquire with Keo Kartz.",
+    url: "/machinery/blow-moulding",
+    type: "website",
+    images: ["/images/keo-hero.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blow Moulding Machines | Keo Kartz",
+    description:
+      "Explore blow moulding machinery and specifications at Keo Kartz.",
+    images: ["/images/keo-hero.jpg"],
+  },
+};
+
 async function MachineryProducts() {
   await connection();
   await dbConnect();
 
-  const categoryInfo = machineryCategories["auxiliary-equipment"];
+  const categoryInfo = machineryCategories["blow-moulding"];
 
   const manualCategoryProducts =
     getManualProductsForCategory(categoryInfo.href);
 
   const productsFromDB = await Machinery.find({
-    category: "auxiliary-equipment",
+    category: "blow-moulding",
   })
     .sort({ status: 1, createdAt: -1 })
     .lean();

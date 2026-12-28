@@ -1,16 +1,14 @@
-
 import mongoose, { Schema, models, model } from "mongoose";
 
 export const MACHINERY_CATEGORIES = [
   "injection-moulding",
   "blow-moulding",
-  "pet-moulding",
+  "pet-blowing",
   "auxiliary-equipment",
   "genuine-parts",
 ] as const;
 
-export type MachineryCategory =
-  (typeof MACHINERY_CATEGORIES)[number];
+export type MachineryCategory = (typeof MACHINERY_CATEGORIES)[number];
 
 export type MachineryStatus = "available" | "out-of-stock";
 
@@ -98,13 +96,12 @@ const machinerySchema = new Schema<IMachinery>(
   {
     timestamps: true,
     versionKey: false,
-  }
+  },
 );
 
 machinerySchema.index({ category: 1, status: 1, createdAt: -1 });
 
 const Machinery =
-  models.Machinery ||
-  model<IMachinery>("Machinery", machinerySchema);
+  models.Machinery || model<IMachinery>("Machinery", machinerySchema);
 
 export default Machinery;
