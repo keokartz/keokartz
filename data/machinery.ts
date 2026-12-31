@@ -36,38 +36,20 @@ export type MachineryCategory = {
 export const manualProducts: MachineryProduct[] = [
   {
     id: "manual-001",
-    name: "Haitian MA2000",
+    name: "Porcheson PLC Controller (MS300&MK520)",
     description:
-      "Injection moulding equipment for plastic component manufacturing.",
-    category: "Injection Moulding",
-    categoryHref: "/machinery/injection-moulding",
-    image: "/images/Contact.jpg",
-    price: 1850000,
+      "Auxiliary Equipment",
+    category: "Auxiliary Equipment",
+    categoryHref: "/machinery/auxiliary-equipment",
+    image: "/images/product.jpeg",
+    price: 55000,
     status: "available",
     featured: true,
     specifications: [
-      { label: "Clamping Force", value: "200 Ton" },
-      { label: "Shot Weight", value: "680 g" },
-      { label: "Screw Diameter", value: "60 mm" },
-      { label: "Motor Type", value: "Servo" },
-    ],
-  },
-  {
-    id: "manual-002",
-    name: "Windsor 300T Injection",
-    description:
-      "Injection moulding machinery for higher clamping-force applications.",
-    category: "Injection Moulding",
-    categoryHref: "/machinery/injection-moulding",
-    image: "/images/Contact.jpg",
-    price: 2400000,
-    status: "available",
-    featured: true,
-    specifications: [
-      { label: "Clamping Force", value: "300 Ton" },
-      { label: "Shot Weight", value: "1100 g" },
-      { label: "Controller", value: "PLC" },
-      { label: "Motor Type", value: "Induction" },
+      { label: "Suitable IMM", value: "200 Ton" },
+      { label: "Display Size", value: "7inch" },
+      { label: "Input ports", value: "28" },
+      { label: "Output ports", value: "25" },
     ],
   },
 ];
