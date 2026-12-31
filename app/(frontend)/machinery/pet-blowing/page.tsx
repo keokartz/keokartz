@@ -23,14 +23,14 @@ export const metadata: Metadata = {
       "Discover PET blowing machinery for bottle and container production. Explore equipment details and enquire with Keo Kartz.",
     url: "/machinery/pet-blowing",
     type: "website",
-    images: ["/images/keo-hero.jpg"],
+    images: ["/images/PET-Blowing.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "PET Blowing Machines | Keo Kartz",
     description:
       "Explore PET bottle blowing machinery and specifications at Keo Kartz.",
-    images: ["/images/keo-hero.jpg"],
+    images: ["/images/PET-Blowing.png"],
   },
 };
 

@@ -23,14 +23,14 @@ export const metadata: Metadata = {
       "Discover blow moulding machinery for hollow plastic product manufacturing. Explore equipment details and enquire with Keo Kartz.",
     url: "/machinery/blow-moulding",
     type: "website",
-    images: ["/images/keo-hero.jpg"],
+    images: ["/images/Blow-Moulding.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Blow Moulding Machines | Keo Kartz",
     description:
       "Explore blow moulding machinery and specifications at Keo Kartz.",
-    images: ["/images/keo-hero.jpg"],
+    images: ["/images/Blow-Moulding.png"],
   },
 };
 

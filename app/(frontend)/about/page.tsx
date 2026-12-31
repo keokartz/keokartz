@@ -198,7 +198,7 @@ export default function AboutPage() {
           >
             <div className="relative overflow-hidden border border-white/15 bg-[#07172B] shadow-[0_24px_65px_rgba(0,0,0,0.28)]">
              <Image
-  src="/images/keo-hero.jpg"
+  src="/images/about.jpeg"
   alt="Industrial machinery and plastic processing equipment"
   width={1200}
   height={912}
@@ -265,7 +265,7 @@ export default function AboutPage() {
 
             <div className="group relative aspect-[5/4] overflow-hidden bg-[#F3F4F6]">
               <Image
-                src="/images/category-1.jpg"
+                src="/images/about1.jpg"
                 alt="Plastic processing machinery at an industrial facility"
                 fill
                 loading="lazy"

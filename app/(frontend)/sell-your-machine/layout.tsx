@@ -15,7 +15,7 @@ export const metadata: Metadata = {
       "Have used injection moulding, blow moulding or other industrial machinery to sell? Share your machine details with Keo Kartz.",
     images: [
       {
-        url: "/images/keo-hero.jpg",
+        url: "/images/sell-your-machine.jpg",
         alt: "Industrial machinery available for selling enquiries at Keo Kartz",
       },
     ],
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     title: "Sell Your Used Machinery | Keo Kartz",
     description:
       "Submit your used machinery details to Keo Kartz and enquire about selling your industrial equipment.",
-    images: ["/images/keo-hero.jpg"],
+    images: ["/images/sell-your-machine.jpg`"],
   },
 };
 

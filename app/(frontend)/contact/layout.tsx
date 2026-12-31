@@ -19,7 +19,7 @@ export const metadata: Metadata = {
       "Get in touch with Keo Kartz for industrial machinery, plastic processing equipment, automation systems, spare parts and technical support.",
     images: [
       {
-        url: "/images/keo-hero.jpg",
+        url: "/images/Contact.jpg",
         alt: "Industrial machinery solutions at Keo Kartz",
       },
     ],
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     title: "Contact Keo Kartz | Industrial Machinery Enquiries",
     description:
       "Contact Keo Kartz to discuss your industrial machinery and plastic processing requirements.",
-    images: ["/images/keo-hero.jpg"],
+    images: ["/images/Contact.jpg"],
   },
 };
 

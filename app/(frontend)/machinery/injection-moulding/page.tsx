@@ -24,14 +24,14 @@ export const metadata: Metadata = {
       "Discover injection moulding machinery for plastic component manufacturing. Explore equipment details and enquire with Keo Kartz.",
     url: "/machinery/injection-moulding",
     type: "website",
-    images: ["/images/keo-hero.jpg"],
+    images: ["/images/Injection-Moulding.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Injection Moulding Machines | Keo Kartz",
     description:
       "Explore injection moulding machinery and specifications at Keo Kartz.",
-    images: ["/images/keo-hero.jpg"],
+    images: ["/images/Injection-Moulding.png"],
   },
 };
 

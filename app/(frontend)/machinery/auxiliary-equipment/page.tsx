@@ -23,14 +23,14 @@ export const metadata: Metadata = {
       "Discover supporting equipment and systems for plastic processing machinery. Explore available equipment at Keo Kartz.",
     url: "/machinery/auxiliary-equipment",
     type: "website",
-    images: ["/images/keo-hero.jpg"],
+    images: ["/images/Auxiliary-Equipment.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Auxiliary Equipment | Keo Kartz",
     description:
       "Explore auxiliary equipment and supporting systems at Keo Kartz.",
-    images: ["/images/keo-hero.jpg"],
+    images: ["/images/Auxiliary-Equipment.png"],
   },
 };
 

@@ -91,7 +91,7 @@ export default function Hero() {
           {/* Main Image */}
           <div className="relative aspect-[1.2] overflow-hidden bg-[#1E2631] sm:aspect-[1.42]">
            <Image
-  src="/images/keo-hero.jpg"
+  src="/images/keo-hero3.jpg"
   alt="Industrial injection moulding machinery in a modern manufacturing facility"
   fill
   priority

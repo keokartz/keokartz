@@ -23,14 +23,14 @@ export const metadata: Metadata = {
       "Browse genuine industrial machinery parts and spare components. Contact Keo Kartz for equipment compatibility enquiries.",
     url: "/machinery/genuine-parts",
     type: "website",
-    images: ["/images/keo-hero.jpg"],
+    images: ["/images/Genuine-Parts.png"],
   },
   twitter: {
     card: "summary_large_image",
     title: "Genuine Machinery Parts | Keo Kartz",
     description:
       "Explore genuine machinery parts and spare components at Keo Kartz.",
-    images: ["/images/keo-hero.jpg"],
+    images: ["/images/Genuine-Parts.png"],
   },
 };
 

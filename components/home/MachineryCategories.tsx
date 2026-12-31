@@ -10,7 +10,7 @@ const categories = [
     name: "Injection Moulding",
     description:
       "Explore equipment for shaping a broad range of plastic components.",
-    image: "/images/category-1.jpg",
+    image: "/images/Injection-Moulding.png",
     imageAlt: "Injection moulding machinery",
     href: "/machinery/injection-moulding",
   },
@@ -18,7 +18,7 @@ const categories = [
     name: "Blow Moulding",
     description:
       "Discover machinery for hollow plastic packaging applications.",
-    image: "/images/category-2.jpg",
+    image: "/images/Blow-Moulding.png",
     imageAlt: "Blow moulding machinery",
     href: "/machinery/blow-moulding",
   },
@@ -26,21 +26,21 @@ const categories = [
   name: "PET Blowing",
   description:
     "Explore machinery for producing PET bottles and containers from preforms.",
-  image: "/images/category-3.jpg",
+  image: "/images/PET-Blowing.png",
   imageAlt: "PET bottle blowing machinery for plastic bottle production",
   href: "/machinery/pet-blowing",
 },
   {
     name: "Auxiliary Equipment",
     description: "Explore supporting systems for plastics processing lines.",
-    image: "/images/category-4.jpg",
+    image: "/images/Auxiliary-Equipment.png",
     imageAlt: "Auxiliary plastic processing equipment",
     href: "/machinery/auxiliary-equipment",
   },
   {
     name: "Genuine Parts",
     description: "Find genuine components and spare parts for your machinery.",
-    image: "/images/category-5.jpg",
+    image: "/images/Genuine-Parts.png",
     imageAlt: "Genuine machinery spare parts",
     href: "/machinery/genuine-parts",
   },

@@ -369,7 +369,7 @@ Looking forward to hearing from you.
           >
             <div className="relative overflow-hidden border border-white/15 bg-[#07172B] shadow-[0_24px_65px_rgba(0,0,0,0.28)]">
              <Image
-  src="/images/keo-hero.jpg"
+  src="/images/sell-your-machine.jpg"
   alt="Industrial machinery in a production facility"
   width={1200}
   height={912}

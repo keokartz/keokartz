@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/images/keo-hero.jpg",
+        url: "/images/who-we-are.jpg",
         alt: "Keo Kartz industrial machinery solutions",
       },
     ],
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: "About Keo Kartz | Industrial Machinery Solutions",
     description:
       "Learn about Keo Kartz and our industrial machinery and plastic processing solutions.",
-    images: ["/images/keo-hero.jpg"],
+    images: ["/images/who-we-are.jpg"],
   },
 };
 

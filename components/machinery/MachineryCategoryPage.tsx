@@ -391,9 +391,10 @@ export default function MachineryCategoryPage({
             className="relative mx-auto w-full max-w-[620px] translate-y-6 opacity-0 transition-all duration-700 ease-out [transition-delay:150ms] lg:mx-0 lg:justify-self-end"
           >
             <div className="relative overflow-hidden border border-white/15 bg-[#07172B] shadow-[0_24px_65px_rgba(0,0,0,0.28)]">
-              <Image
-  src="/images/keo-hero.jpg"
-  alt={`${category.name} machinery at Keo Kartz`}
+              
+<Image
+  src={category.image}
+  alt={category.imageAlt}
   draggable={false}
   onDragStart={(event) => event.preventDefault()}
   width={1200}
@@ -403,6 +404,7 @@ export default function MachineryCategoryPage({
   sizes="(max-width: 1024px) 100vw, 620px"
   className="aspect-[1.35/1] w-full object-cover sm:aspect-[1.55/1]"
 />
+
 
               {/* IMAGE OVERLAY */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B2545]/70 via-transparent to-transparent" />

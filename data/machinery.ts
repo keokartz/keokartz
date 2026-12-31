@@ -41,7 +41,7 @@ export const manualProducts: MachineryProduct[] = [
       "Injection moulding equipment for plastic component manufacturing.",
     category: "Injection Moulding",
     categoryHref: "/machinery/injection-moulding",
-    image: "/images/j.jpg",
+    image: "/images/Contact.jpg",
     price: 1850000,
     status: "available",
     featured: true,
@@ -59,7 +59,7 @@ export const manualProducts: MachineryProduct[] = [
       "Injection moulding machinery for higher clamping-force applications.",
     category: "Injection Moulding",
     categoryHref: "/machinery/injection-moulding",
-    image: "/images/category-2.jpg",
+    image: "/images/Contact.jpg",
     price: 2400000,
     status: "available",
     featured: true,
@@ -80,7 +80,7 @@ export const machineryCategories: Record<string, MachineryCategory> = {
     eyebrow: "Precision Plastic Processing",
     description:
       "Explore our injection moulding machinery, designed for precision plastic processing and the efficient production of high-quality components. Discover equipment suited to a wide range of manufacturing applications.",
-    image: "/images/keo-hero.jpg",
+    image: "/images/Injection-Moulding.png",
     imageAlt: "Industrial machinery at Keo Kartz",
     href: "/machinery/injection-moulding",
     intro:
@@ -93,7 +93,7 @@ export const machineryCategories: Record<string, MachineryCategory> = {
     eyebrow: "Hollow Plastic Manufacturing",
     description:
       "Discover our blow moulding machinery for producing hollow plastic products, bottles and containers. Explore equipment designed to support consistent output and efficient manufacturing operations.",
-    image: "/images/keo-hero.jpg",
+    image: "/images/Blow-Moulding.png",
     imageAlt: "Industrial machinery at Keo Kartz",
     href: "/machinery/blow-moulding",
     intro:
@@ -106,7 +106,7 @@ export const machineryCategories: Record<string, MachineryCategory> = {
   eyebrow: "PET Bottle Manufacturing",
  description:
   "Explore our PET blowing machinery for producing plastic bottles and containers from PET preforms, supporting consistent quality and reliable production.",
-  image: "/images/keo-hero.jpg",
+  image: "/images/PET-Blowing.png",
   imageAlt: "PET bottle blowing machinery for plastic bottle production",
   href: "/machinery/pet-blowing",
   intro:
@@ -119,7 +119,7 @@ export const machineryCategories: Record<string, MachineryCategory> = {
     eyebrow: "Supporting Systems & Equipment",
     description:
       "Explore our range of auxiliary equipment, including essential supporting systems for plastic processing machinery. Find solutions that help improve production efficiency and support smooth day-to-day operations.",
-    image: "/images/keo-hero.jpg",
+    image: "/images/Auxiliary-Equipment.png",
     imageAlt: "Industrial machinery at Keo Kartz",
     href: "/machinery/auxiliary-equipment",
     intro:
@@ -132,7 +132,7 @@ export const machineryCategories: Record<string, MachineryCategory> = {
     eyebrow: "Reliable Components & Spares",
     description:
       "Browse our collection of genuine machinery parts and components. Find reliable spares designed to support equipment maintenance, compatibility and long-term operating performance.",
-    image: "/images/keo-hero.jpg",
+    image: "/images/Genuine-Parts.png",
     imageAlt: "Industrial machinery at Keo Kartz",
     href: "/machinery/genuine-parts",
     intro:
